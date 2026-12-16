@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقييم الأمني للشبكات — CyberLab | التقرير النهائي</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5M12 12.5L6 17M12 12.5l6 4.5"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 9a4 4 0 118 0v6a4 4 0 11-8 0z"/><path d="M8 12H3M21 12h-5M8 16l-4 2M20 18l-4-2M8 8L4 6M20 6l-4 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 2L1 21h22z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L21 2M16 7l3 3M19 4l3 3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+</svg>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#031018" stroke-width="2"><use href="#i-shield"/></svg></div>
+    <div><b>CyberLab</b><span>Security Assessment</span></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#hero" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-target"/></svg>نظرة عامة</a>
+    <a href="#summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-chart"/></svg>الملخص التنفيذي</a>
+    <a href="#method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-layers"/></svg>منهجية العمل</a>
+    <a href="#lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-network"/></svg>بيئة المعمل</a>
+    <a href="#nmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-search"/></svg>اكتشاف الشبكة</a>
+    <a href="#wireshark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-eye"/></svg>تحليل الحركة</a>
+    <a href="#openvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-bug"/></svg>اكتشاف الثغرات</a>
+    <a href="#metasploit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-bolt"/></svg>اختبار الاستغلال</a>
+    <a href="#risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-alert"/></svg>تحليل المخاطر</a>
+    <a href="#recommendations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-shield"/></svg>التوصيات</a>
+    <a href="#conclusion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-flag"/></svg>الخاتمة والتسليم</a>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="side-card">
+      <div class="live"><span class="dotlive"></span>بيئة معملية نشطة</div>
+      <p>هدف <b>Metasploitable 2</b><br><span class="mono">172.28.0.10</span></p>
+      <p>شبكة <b>labnet</b> معزولة بالكامل</p>
+    </div>
+    <button class="print-btn" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-printer"/></svg>طباعة / حفظ PDF</button>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="dotlive"></span>مشروع عملي · أساسيات الأمن السيبراني</div>
+        <div class="case-line" dir="ltr">Case 1 — Legacy File Server · FTP · SMB/Samba · Telnet</div>
+        <h1>التقييم الأمني للشبكات<br><span class="grad-text">واكتشاف الثغرات واختبارها</span></h1>
+        <p class="lead">
+          تقرير تنفيذي متكامل يوثّق تقييماً أمنياً فعلياً لشبكة افتراضية معزولة:
+          من اكتشاف الأجهزة والخدمات، وتحليل حركة البيانات، إلى اكتشاف الثغرات
+          واختبار استغلالها والحصول على صلاحيات الجذر — بأدلة حقيقية وخطوات قابلة لإعادة التنفيذ.
+        </p>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-terminal"/></svg>Kali Linux</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-server"/></svg>Metasploitable 2</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-network"/></svg>Docker Lab</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-lock"/></svg>بيئة مصرّح بها</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#summary">استعراض النتائج <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="../pcap/lab_traffic.pcap" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-download"/></svg>تحميل ملف PCAP</a>
+        </div>
+        <div class="hero-note">
+          <div><b>25</b>منفذاً مفتوحاً</div>
+          <div><b>95,109</b>فحص NVT</div>
+          <div><b>1</b>جلسة جذر ناجحة</div>
+          <div><b>10.0</b>أعلى CVSS</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="radar-wrap">
+          <div class="radar-ring"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-ring r4"></div>
+          <div class="radar-cross"></div><div class="radar-sweep"></div><div class="radar-core"></div>
+          <span class="radar-blip" style="top:27%;left:63%"></span>
+          <span class="radar-blip red" style="top:45%;left:30%"></span>
+          <span class="radar-blip" style="top:66%;left:58%"></span>
+          <span class="radar-blip red" style="top:35%;left:38%"></span>
+          <span class="radar-blip" style="top:72%;left:35%"></span>
+          <span class="radar-label" style="top:22%;left:66%">21 · FTP</span>
+          <span class="radar-label" style="top:44%;left:16%">445 · SMB</span>
+          <span class="radar-label" style="top:70%;left:60%">3306 · MySQL</span>
+          <span class="radar-label" style="top:28%;left:20%">1524 · SHELL</span>
+        </div>
+        <div class="float-card fc1">
+          <div class="ic red"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-alert"/></svg></div>
+          <div><small>أعلى خطورة</small><b>CVSS 10.0</b></div>
+        </div>
+        <div class="float-card fc2">
+          <div class="ic green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-key"/></svg></div>
+          <div><small>الوصول النهائي</small><b>root shell</b></div>
+        </div>
+        <div class="float-card fc3">
+          <div class="ic cyan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-activity"/></svg></div>
+          <div><small>حركة ملتقطة</small><b>299 حزمة</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section id="summary">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">00</span>Executive Summary</div>
+        <h2>الملخص التنفيذي</h2>
+        <p>خلاصة النتائج الأمنية وأهم المخاطر المكتشفة، مع تقييم الأثر على سرية البيانات وسلامتها وتوافر الخدمة.</p>
+      </div>
+      <div class="aside"><b>تاريخ التقييم</b><br>13 ديسمبر 2026<br><b>النطاق</b><br>172.28.0.0/24</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi reveal"><div class="top"><span>الأجهزة المكتشفة</span><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-server"/></svg></span></div><div class="num" data-count="2">2</div><div class="foot">Kali + Metasploitable 2</div></div>
+      <div class="kpi reveal"><div class="top"><span>المنافذ المفتوحة</span><span class="ic violet"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-network"/></svg></span></div><div class="num" data-count="25">25</div><div class="foot">من أصل 65,535 منفذًا</div></div>
+      <div class="kpi reveal"><div class="top"><span>الثغرات المؤكدة</span><span class="ic red"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bug"/></svg></span></div><div class="num" data-count="0" id="kpiVulns">—</div><div class="foot" id="kpiVulnsFoot">نتائج OpenVAS</div></div>
+      <div class="kpi reveal"><div class="top"><span>اختراق ناجح</span><span class="ic green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-key"/></svg></span></div><div class="num" data-count="1">1</div><div class="foot">جلسة root عبر Samba</div></div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="card summary-text reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-book"/></svg>ماذا وجدنا؟</h3>
+        <p>
+          بيئة المعمل تحتوي على هدف واحد يعمل بنظام <strong>Metasploitable 2</strong> ويقدّم
+          <strong>25 خدمة شبكية مفتوحة</strong>، كثير منها قديم وغير مشفّر. سمح تحليل حركة البيانات
+          باستخراج بيانات دخول FTP وTelnet <strong>كنص صريح</strong>، بينما كشف فحص OpenVAS عن
+          ثغرات متعددة يمكن استغلال بعضها عن بُعد دون مصادقة.
+        </p>
+        <p>
+          أخطر النتائج كانت في خدمة <strong>Samba 3.0.20</strong> على المنفذين 139/445، حيث سمحت
+          ثغرة <span class="mono">CVE-2007-2447</span> بتنفيذ أوامر عن بُعد، وتم تأكيدها عملياً
+          عبر Metasploit والحصول على <strong>جلسة root كاملة</strong> على الهدف. كما تم تأكيد
+          الباب الخلفي في <strong>vsftpd 2.3.4</strong> (<span class="mono">CVE-2011-2523</span>)
+          باستخدام Nmap NSE.
+        </p>
+        <ul class="summary-points">
+          <li><span class="tick red"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><use href="#i-alert"/></svg></span><span><strong>أثر حرج:</strong> تنفيذ أوامر عن بُعد بصلاحيات الجذر عبر Samba — تم اختباره بنجاح (NVD 10.0).</span></li>
+          <li><span class="tick red"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><use href="#i-alert"/></svg></span><span><strong>حرج:</strong> باب خلفي في vsftpd 2.3.4 يفتح منفذاً 6200 بصلاحيات الجذر.</span></li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><use href="#i-eye"/></svg></span><span><strong>مرتفع:</strong> FTP وTelnet وHTTP تنقل بيانات حساسة دون تشفير.</span></li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><use href="#i-network"/></svg></span><span><strong>مرتفع:</strong> 25 خدمة مكشوفة تشمل bindshell 1524 وdistccd وUnrealIRCd.</span></li>
+        </ul>
+      </div>
+      <div class="card risk-box reveal">
+        <div class="risk-label">Overall Risk</div>
+        <div id="riskGauge"></div>
+        <div class="verdict">خطورة حرجة</div>
+        <p class="risk-note">وجود ثغرة واحدة قابلة للاستغلال عن بُعد بصلاحيات الجذر يجعل تقييم الهدف بالكامل «حرجاً»، بغض النظر عن بقية النتائج.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHODOLOGY ============ -->
+<section id="method">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">01</span>Workflow</div>
+        <h2>منهجية العمل</h2>
+        <p>سلسلة مترابطة من خمس مراحل، كل مرحلة تعتمد على مخرجات المرحلة السابقة وتضيف طبقة أدق من الفهم الأمني.</p>
+      </div>
+      <div class="aside"><b>المنهجية</b><br>PTES · NIST SP 800-115<br><b>الطابع</b><br>عملي داخل معمل</div>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><div class="tl-ic"><span class="tl-step">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.7"><use href="#i-search"/></svg></div><h4>الاستطلاع</h4><p>اكتشاف الأجهزة والمنافذ والخدمات وإصداراتها.</p><span class="out">Nmap · 25 port</span></div>
+      <div class="tl reveal"><div class="tl-ic"><span class="tl-step">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.7"><use href="#i-eye"/></svg></div><h4>تحليل الحركة</h4><p>التقاط الحزم وتحليل البروتوكولات والاتصالات.</p><span class="out">Wireshark · PCAP</span></div>
+      <div class="tl reveal"><div class="tl-ic"><span class="tl-step">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.7"><use href="#i-bug"/></svg></div><h4>تقييم الثغرات</h4><p>فحص آلي وتصنيف الخطورة حسب CVSS.</p><span class="out">OpenVAS · CVE</span></div>
+      <div class="tl reveal"><div class="tl-ic"><span class="tl-step">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="1.7"><use href="#i-bolt"/></svg></div><h4>اختبار الاستغلال</h4><p>التحقق العملي من الثغرة داخل البيئة المصرّح بها.</p><span class="out">Metasploit · root</span></div>
+      <div class="tl reveal"><div class="tl-ic"><span class="tl-step">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7"><use href="#i-file"/></svg></div><h4>التقرير</h4><p>تجميع الأدلة وتحليل المخاطر وكتابة التوصيات.</p><span class="out">Report · PDF</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section id="lab">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">02</span>Environment</div>
+        <h2>بيئة المعمل الافتراضية</h2>
+        <p>شبكة Docker جسرية معزولة تماماً، تحتوي على منصة الاختبار Kali وجهاز هدف متعمد الثغرات. جميع التجارب نُفّذت داخل هذا النطاق فقط.</p>
+      </div>
+      <div class="aside"><b>الشبكة</b><br>labnet · 172.28.0.0/24<br><b>العزل</b><br>لا اتصال بالشبكة الخارجية</div>
+    </div>
+
+    <div class="terminal-shot reveal" style="margin-bottom:20px">
+      <img src="assets/topology.png" alt="طوبولوجيا الشبكة المعملية">
+    </div>
+
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="card card-hover reveal"><h4 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-terminal"/></svg>منصة المهاجم</h4><p class="card-sub">Kali Linux 2026.1<br><span class="mono">172.28.0.1</span> · Nmap / Wireshark / OpenVAS / Metasploit</p></div>
+      <div class="card card-hover reveal"><h4 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-network"/></svg>شبكة المعمل</h4><p class="card-sub">Docker bridge مخصصة<br><span class="mono">labnet · 172.28.0.0/24</span> · عزل كامل عن الشبكات الخارجية</p></div>
+      <div class="card card-hover reveal"><h4 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-server"/></svg>جهاز الهدف</h4><p class="card-sub">Metasploitable 2<br><span class="mono">172.28.0.10</span> · 25 منفذاً · خدمات قديمة</p></div>
+      <div class="card card-hover reveal"><h4 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-lock"/></svg>النطاق والتصريح</h4><p class="card-sub">اختبار مصرّح به داخل معمل<br>لا اختبار على أي جهاز خارج <span class="mono">/24</span></p></div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-cpu"/></svg>جاهزية الأدوات وإصداراتها</h3>
+      <p class="card-sub" style="margin-bottom:16px">تم التحقق من وجود كل أداة وتشغيلها فعلياً قبل بدء التقييم — وليس مجرد إدراجها في التقرير.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الأداة</th><th>الإصدار</th><th>الدور في المشروع</th><th>الحالة</th></tr></thead>
+          <tbody id="toolsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NMAP ============ -->
+<section id="nmap">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">03</span>Phase 1 · Recon</div>
+        <h2>اكتشاف الشبكة باستخدام Nmap</h2>
+        <p>بدأنا بمسح شامل لكل المنافذ TCP مع كشف الإصدارات وتشغيل السكربتات الافتراضية، لتحديد سطح الهجوم بدقة قبل أي اختبار.</p>
+      </div>
+      <div class="aside"><b>الأمر</b><br>nmap -sS -sV -sC -O -p-<br><b>المدة</b><br>96.41 ثانية</div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="kpi reveal"><div class="top"><span>منافذ مفتوحة</span></div><div class="num">25</div><div class="foot">TCP · 65,535 منفذًا</div></div>
+      <div class="kpi reveal"><div class="top"><span>منافذ مغلقة</span></div><div class="num">65,510</div><div class="foot">مغلق · reset</div></div>
+      <div class="kpi reveal"><div class="top"><span>زمن المسح</span></div><div class="num">96<small>ث</small></div><div class="foot">-T4 · SYN scan</div></div>
+      <div class="kpi reveal"><div class="top"><span>أجهزة نشطة</span></div><div class="num">2</div><div class="foot">ARP response</div></div>
+    </div>
+
+    <div class="terminal-shot reveal" style="margin-bottom:20px">
+      <img src="assets/nmap_terminal.png" alt="مخرجات فحص Nmap">
+    </div>
+
+    <div class="grid g3" style="margin-bottom:20px">
+      <div class="finding reveal"><div class="fic red"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-alert"/></svg></div><div><h4>vsftpd 2.3.4 — باب خلفي</h4><p>المنفذ 21. نسخة مخترقة تحتوي باباً خلفياً على المنفذ 6200 (<span class="mono">CVE-2011-2523</span>)، وأكّدها NSE بعمل <span class="mono">uid=0(root)</span>.</p></div></div>
+      <div class="finding reveal"><div class="fic red"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-alert"/></svg></div><div><h4>Samba 3.0.20 — RCE</h4><p>المنفذان 139/445. إصدار قديم يتيح تنفيذ أوامر عبر <span class="mono">username map script</span> (<span class="mono">CVE-2007-2447</span>).</p></div></div>
+      <div class="finding reveal"><div class="fic amber"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-warn"/></svg></div><div><h4>خدمات مكشوفة إضافية</h4><p>distccd 3632، UnrealIRCd 6667، bindshell 1524، Tomcat 8180، MySQL 3306 — كلها توسّع سطح الهجوم.</p></div></div>
+    </div>
+
+    <div class="card reveal" id="portsCard">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+        <div><h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-network"/></svg>جدول المنافذ والخدمات</h3><p class="card-sub">25 منفذاً مفتوحاً مع الإصدارات — يمكن التصفية حسب الفئة أو البحث</p></div>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">الكل</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="remote">Remote Access</button>
+        <button class="filter" data-filter="db">Databases</button>
+        <button class="filter" data-filter="danger">حرج</button>
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-search"/></svg><input id="portSearch" placeholder="ابحث عن منفذ أو خدمة..."></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المنفذ</th><th>الخدمة</th><th>الإصدار / المنتج</th><th>الفئة</th><th>التقييم</th></tr></thead>
+          <tbody id="portsBody"></tbody>
+        </table>
+      </div>
+      <div class="chart-flex" style="margin-top:24px">
+        <div style="flex:1;min-width:320px">
+          <h4 style="margin:0 0 14px;font-size:14px;color:var(--muted)">توزيع الخدمات المفتوحة</h4>
+          <div class="hbar" id="serviceBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WIRESHARK ============ -->
+<section id="wireshark">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">04</span>Phase 2 · Traffic</div>
+        <h2>تحليل حركة البيانات باستخدام Wireshark</h2>
+        <p>التقطنا حركة البيانات على واجهة الجسر أثناء فحص Nmap وتسجيل دخول FTP وTelnet وطلب HTTP، ثم حللناها لتحديد البروتوكولات والأسرار المكشوفة.</p>
+      </div>
+      <div class="aside"><b>الملف</b><br>lab_traffic.pcap<br><b>الحجم</b><br>54 KB · 299 حزمة</div>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns:1fr 1.15fr;margin-bottom:20px">
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chart"/></svg>توزيع البروتوكولات</h3>
+        <p class="card-sub" style="margin-bottom:12px">نسبة الحزم لكل بروتوكول داخل ملف الالتقاط</p>
+        <div class="chart-flex">
+          <div id="protoDonut" class="donut"></div>
+          <div class="legend" id="protoLegend"></div>
+        </div>
+        <div class="grid g2" style="gap:10px;margin-top:18px">
+          <div class="kpi" style="padding:14px"><div class="top"><span>الحزم</span></div><div class="num" style="font-size:26px">299</div></div>
+          <div class="kpi" style="padding:14px"><div class="top"><span>المدة</span></div><div class="num" style="font-size:26px">10.8<small>ث</small></div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-eye"/></svg>أهم النتائج</h3>
+        <p class="card-sub" style="margin-bottom:16px">ثلاث ثغرات تصنّف كـ «نقل غير آمن» يمكن استغلالها لسرقة بيانات الدخول</p>
+        <div class="grid" style="gap:12px">
+          <div class="finding" style="padding:14px"><div class="fic red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-key"/></svg></div><div><h4>FTP — بيانات دخول صريحة</h4><p>الحزمة 260: <code>USER msfadmin</code> — الحزمة 263: <code>PASS msfadmin</code>. البروتوكول لا يشفّر أي جزء من الجلسة.</p></div></div>
+          <div class="finding" style="padding:14px"><div class="fic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-terminal"/></svg></div><div><h4>Telnet — جلسة أوامر مكشوفة</h4><p>بيانات الدخول <code>msfadmin</code> ثم أمر <code>id; uname -a</code> ظهرت كنص واضح في الحزم 291–295.</p></div></div>
+          <div class="finding" style="padding:14px"><div class="fic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-globe"/></svg></div><div><h4>HTTP — بدون تشفير</h4><p>طلبات <code>GET /</code> و<code>GET /mutillidae/</code> عبر HTTP على المنفذ 80؛ أي بيانات نماذج ستمرّ دون حماية.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="shot wide reveal" data-img="assets/wireshark_main.png"><img src="assets/wireshark_main.png" alt="Wireshark FTP traffic"><div class="cap"><span>Wireshark · FTP filter — USER/PASS في عمود Info</span><span>frame 260–263</span></div></div>
+      <div class="shot wide reveal" data-img="assets/wireshark_follow.png"><img src="assets/wireshark_follow.png" alt="Wireshark Follow TCP Stream"><div class="cap"><span>Follow TCP Stream — جلسة FTP كاملة كنص واضح</span><span>stream 102</span></div></div>
+    </div>
+
+    <div class="callout warn reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-warn"/></svg>
+      <div><h4>الأثر الأمني</h4><p>أي مهاجم لديه وصول للشبكة يستطيع التقاط بيانات الدخول باستخدام أدوات مجانية. إعادة استخدام نفس كلمة المرور في SSH أو لوحة الإدارة تضاعف الأثر، وقد تؤدي إلى سيطرة كاملة على الجهاز.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPENVAS ============ -->
+<section id="openvas">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">05</span>Phase 3 · Vulnerability</div>
+        <h2>اكتشاف الثغرات باستخدام OpenVAS</h2>
+        <p>استخدمنا عنوان الهدف المكتشف في مرحلة Nmap لتشغيل فحص «Full and fast» عبر Greenbone، ثم راجعنا درجة الخطورة CVSS لكل نتيجة واخترنا الثغرة الأنسب للاختبار العملي.</p>
+      </div>
+      <div class="aside"><b>المكوّن</b><br>Greenbone GVM 26.41<br><b>الفحص</b><br>Full and fast · 95,109 NVT</div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="card reveal" style="padding:18px"><div class="card-sub">الهدف</div><div class="mono" style="font-size:16px;margin-top:6px">172.28.0.10</div></div>
+      <div class="card reveal" style="padding:18px"><div class="card-sub">Scan Config</div><div style="font-size:16px;font-weight:800;margin-top:6px">Full and fast</div></div>
+      <div class="card reveal" style="padding:18px"><div class="card-sub">Scanner</div><div style="font-size:16px;font-weight:800;margin-top:6px">OpenVAS Default</div></div>
+      <div class="card reveal" style="padding:18px"><div class="card-sub">مدة الفحص</div><div style="font-size:16px;font-weight:800;margin-top:6px" id="scanDuration">—</div></div>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns:1.1fr .9fr;margin-bottom:20px">
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bug"/></svg>توزيع الثغرات حسب الخطورة</h3>
+        <p class="card-sub" style="margin-bottom:12px">تصنيف نتائج OpenVAS وفق CVSS v3</p>
+        <div class="chart-flex">
+          <div id="sevDonut" class="donut"></div>
+          <div class="legend" id="sevLegend"></div>
+        </div>
+        <div class="callout info" style="margin-top:18px;padding:14px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-lock"/></svg>
+          <div><p style="margin:0">اخترنا ثغرة Samba لاختبار الاستغلال لأنها <b>عن بُعد</b>، <b>بدون مصادقة</b>، وتؤدي مباشرة إلى <b>root</b>، مع وحدة Metasploit مستقرة.</p></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-target"/></svg>الثغرة المختارة</h3>
+        <div style="margin:14px 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="badge b-crit" style="font-size:13px;padding:5px 12px">NVD CVSS 10.0 · CRITICAL</span>
+          <span class="badge b-gray mono">CVE-2007-2447</span>
+          <span class="badge b-violet">Remote · No Auth</span>
+          <span class="badge b-gray">OpenVAS NVT 6.0</span>
+        </div>
+        <h4 style="font-size:18px;margin:0 0 8px">Samba "username map script" Command Execution</h4>
+        <p class="card-sub" style="line-height:1.9">
+          إصدارات Samba 3.0.20 حتى 3.0.25rc3 تسمح بتنفيذ أوامر عند تفعيل خيار
+          <span class="mono">username map script</span>، لأن أسماء المستخدمين تُمرّر إلى shell
+          دون تعقيم. لا تحتاج الثغرة إلى بيانات دخول، وتؤدي إلى تنفيذ أوامر بصلاحيات الجذر.
+        </p>
+        <div class="grid g2" style="gap:10px;margin-top:16px">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>الهدف: 172.28.0.10</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>المنفذ: 139 / 445</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>الإصدار: Samba 3.0.20</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>تأثير: RCE كامل</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" id="vulnCard" style="margin-bottom:20px">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chart"/></svg>أبرز الثغرات المكتشفة</h3>
+      <p class="card-sub" style="margin-bottom:16px">قائمة قابلة للتصفية — اضغط على أي بطاقة لعرض الحل المقترح</p>
+      <div class="filters">
+        <button class="filter active" data-vfilter="all">الكل</button>
+        <button class="filter" data-vfilter="critical">حرجة</button>
+        <button class="filter" data-vfilter="high">عالية</button>
+        <button class="filter" data-vfilter="medium">متوسطة</button>
+      </div>
+      <div class="vuln-grid" id="vulnGrid"></div>
+      <div class="print-note">تُعرض هنا أعلى 10 ثغرات حسب CVSS. القائمة الكاملة (159 ثغرة) متاحة في تقرير OpenVAS المستقل المرفق (OpenVAS_Report.pdf) وفي ملف results.csv.</div>
+    </div>
+
+    <div class="grid g2" id="outputsGrid">
+      <div class="terminal-shot reveal"><img src="assets/gsa_tasks_done.png" alt="Greenbone GSA — المهمة مكتملة"><div class="shot cap" style="position:static;background:#0b1220;padding:12px 14px"><span>GSA — المهمة مكتملة: Done · 10.0 (Critical)</span><span>GSA 28.3</span></div></div>
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-file"/></svg>مخرجات الفحص</h3>
+        <p class="card-sub" style="margin-bottom:12px">تم حفظ تقرير OpenVAS بصيغ XML وPDF داخل مجلد <span class="mono">openvas/</span> مع معرّف التقرير.</p>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><td class="muted">Report ID</td><td class="mono" id="ovReportId">—</td></tr>
+              <tr><td class="muted">Task</td><td>CyberLab - Full and Fast</td></tr>
+              <tr><td class="muted">Target</td><td class="mono">172.28.0.10</td></tr>
+              <tr><td class="muted">Config</td><td>Full and fast</td></tr>
+              <tr><td class="muted">Scanner</td><td>OpenVAS Default</td></tr>
+              <tr><td class="muted">NVT Feed</td><td>95,109 فحصاً</td></tr>
+              <tr><td class="muted">حالة التقرير</td><td><span class="badge b-low" id="ovStatus">مكتمل</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery gsa-gallery" style="margin-top:20px">
+      <div class="shot reveal" data-img="assets/gsa_reports.png"><img src="assets/gsa_reports.png" alt="GSA reports list"><div class="cap"><span>تقارير GSA — 3 تقارير · الأحدث 10.0 Critical</span><span>11 / 11 / 40 / 6 / 92</span></div></div>
+      <div class="shot reveal" data-img="assets/gsa_report_detail.png"><img src="assets/gsa_report_detail.png" alt="GSA report detail"><div class="cap"><span>تقرير OpenVAS — المدة 41 دقيقة · الحالة Done</span><span>6d5830ba</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METASPLOIT ============ -->
+<section id="metasploit">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">06</span>Phase 4 · Exploitation</div>
+        <h2>اختبار الثغرات باستخدام Metasploit</h2>
+        <p>حوّلنا نتيجة OpenVAS إلى اختبار عملي مضبوط: تحديد الوحدة، التحقق من توافق الإصدار، تهيئة الخيارات، ثم تنفيذ الاستغلال وتوثيق الجلسة.</p>
+      </div>
+      <div class="aside"><b>الوحدة</b><br>exploit/multi/samba/<br>usermap_script<br><b>النتيجة</b><br>root shell</div>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns:1.15fr .85fr;margin-bottom:20px">
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-code"/></svg>بيانات الوحدة والخيارات</h3>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <tbody>
+              <tr><td class="muted">Module</td><td class="mono">exploit/multi/samba/usermap_script</td></tr>
+              <tr><td class="muted">CVE</td><td class="mono">CVE-2007-2447</td></tr>
+              <tr><td class="muted">Rank</td><td><span class="badge b-low">Excellent</span></td></tr>
+              <tr><td class="muted">Payload</td><td class="mono">cmd/unix/reverse</td></tr>
+              <tr><td class="muted">RHOSTS</td><td class="mono">172.28.0.10</td></tr>
+              <tr><td class="muted">LHOST / LPORT</td><td class="mono">172.28.0.1 : 4445</td></tr>
+              <tr><td class="muted">Privileged</td><td><span class="badge b-crit">Yes · root</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout success" style="margin-top:16px;padding:14px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-check"/></svg>
+          <div><h4 style="margin:0 0 3px">التحقق من التوافق</h4><p style="margin:0">Nmap أكّد Samba 3.0.20-Debian، وOpenVAS أكّد وجود CVE-2007-2447 على المنفذ 445 (NVT 6.0)، والوحدة تدعم هذا الإصدار — التوافق مكتمل.</p></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-layers"/></svg>سلسلة الاختبار</h3>
+        <div class="chain" style="flex-direction:column;gap:8px;margin-top:12px">
+          <div class="node" style="width:100%;text-align:right;display:flex;align-items:center;gap:10px"><span class="badge b-cyan mono">01</span><b style="margin:0">اختيار الثغرة من OpenVAS</b></div>
+          <div class="node" style="width:100%;text-align:right;display:flex;align-items:center;gap:10px"><span class="badge b-cyan mono">02</span><b style="margin:0">البحث عن وحدة متوافقة</b></div>
+          <div class="node" style="width:100%;text-align:right;display:flex;align-items:center;gap:10px"><span class="badge b-cyan mono">03</span><b style="margin:0">ضبط RHOSTS وLHOST</b></div>
+          <div class="node" style="width:100%;text-align:right;display:flex;align-items:center;gap:10px"><span class="badge b-cyan mono">04</span><b style="margin:0">تشغيل الاستغلال</b></div>
+          <div class="node hot" style="width:100%;text-align:right;display:flex;align-items:center;gap:10px"><span class="badge b-crit mono">05</span><b style="margin:0">جلسة root + توثيق</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal-shot reveal" style="margin-bottom:20px">
+      <img src="assets/msf_terminal_wide.png" alt="Metasploit Samba exploit session">
+    </div>
+
+    <div class="grid g3">
+      <div class="card reveal" style="text-align:center;padding:22px"><div class="card-sub">نتيجة الأمر id</div><div class="mono" style="font-size:18px;color:var(--green);margin-top:8px">uid=0(root)</div><div class="card-sub" style="margin-top:5px">صلاحيات كاملة</div></div>
+      <div class="card reveal" style="text-align:center;padding:22px"><div class="card-sub">اسم الجهاز</div><div class="mono" style="font-size:18px;color:var(--cyan);margin-top:8px">metasploitable</div><div class="card-sub" style="margin-top:5px">تأكيد الهدف الصحيح</div></div>
+      <div class="card reveal" style="text-align:center;padding:22px"><div class="card-sub">قراءة /etc/passwd</div><div class="mono" style="font-size:15px;color:var(--violet);margin-top:8px">root:x:0:0:…</div><div class="card-sub" style="margin-top:5px">وصول لبيانات النظام</div></div>
+    </div>
+
+    <div class="callout info reveal" style="margin-top:18px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-book"/></svg>
+      <div><h4>لماذا لم نستخدم vsftpd رغم تأكيد ثغرتها؟</h4><p>ثغرة vsftpd 2.3.4 مؤكدة بـ Nmap NSE (<span class="mono">uid=0(root)</span>)، لكن وحدة Metasploit في هذا الإصدار رفضت payload التفاعل القديم، ثم أصبح منفذ الباب الخلفي 6200 مشغولاً من محاولة سابقة. لذلك اخترنا Samba كمسار أكثر استقراراً وقابلية للتكرار، مع توثيق المحاولة البديلة كدليل إضافي.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RISK ============ -->
+<section id="risk">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">07</span>Risk Analysis</div>
+        <h2>تحليل المخاطر وسلسلة الهجوم</h2>
+        <p>كيف تترابط النتائج لتكوين مسار هجوم كامل؟ وما تأثير ذلك على سرية البيانات وسلامتها وتوافر الخدمة؟</p>
+      </div>
+      <div class="aside"><b>المنهجية</b><br>CVSS v3 · Impact × Likelihood<br><b>التقييم</b><br>حرج</div>
+    </div>
+
+    <div class="card reveal" style="margin-bottom:20px">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-activity"/></svg>سلسلة الهجوم الفعلية</h3>
+      <div class="chain" style="margin-top:16px">
+        <div class="node"><b>الاستطلاع</b><span>Nmap · 25 port</span></div><div class="arrow">←</div>
+        <div class="node"><b>تحليل الحركة</b><span>FTP / Telnet</span></div><div class="arrow">←</div>
+        <div class="node"><b>الثغرة</b><span>CVE-2007-2447</span></div><div class="arrow">←</div>
+        <div class="node"><b>الاستغلال</b><span>Metasploit</span></div><div class="arrow">←</div>
+        <div class="node hot"><b>root</b><span>uid=0</span></div>
+      </div>
+      <p class="card-sub" style="margin-top:16px">المسار لم يتطلب أكثر من دقيقة لتنفيذ الاستغلال بعد اكتمال الاستطلاع — وهذا يوضح خطورة الخدمات القديمة المكشوفة داخل الشبكة.</p>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chart"/></svg>مصفوفة المخاطر</h3>
+        <div id="riskMatrix" style="margin-top:14px"></div>
+      </div>
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-alert"/></svg>أثر المخاطر</h3>
+        <div class="grid" style="gap:12px;margin-top:14px">
+          <div class="finding" style="padding:14px"><div class="fic red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-lock"/></svg></div><div><h4>السرية — مرتفع</h4><p>بيانات دخول FTP/Telnet مكشوفة، وroot يسمح بقراءة <span class="mono">/etc/shadow</span> وملفات التكوين.</p></div></div>
+          <div class="finding" style="padding:14px"><div class="fic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-file"/></svg></div><div><h4>السلامة — مرتفع</h4><p>تنفيذ أوامر كـ root يسمح بتعديل الملفات والخدمات وزرع أدوات استمرارية.</p></div></div>
+          <div class="finding" style="padding:14px"><div class="fic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-server"/></svg></div><div><h4>التوافر — متوسط</h4><p>إمكانية إيقاف الخدمات أو تعطيل النظام بالكامل بعد الوصول بصلاحيات الجذر.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bug"/></svg>أعلى الثغرات حسب CVSS</h3>
+      <div id="cvssBars" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATIONS ============ -->
+<section id="recommendations">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">08</span>Remediation</div>
+        <h2>التوصيات والحلول المقترحة</h2>
+        <p>خطة معالجة مرتبة حسب الأولوية: إيقاف النزيف أولاً، ثم تقليل سطح الهجوم، ثم رفع مستوى المراقبة والتحصين.</p>
+      </div>
+      <div class="aside"><b>الأولويات</b><br>P0 فوري · P1 قريب<br><b>التحقق</b><br>إعادة فحص بعد الإصلاح</div>
+    </div>
+
+    <div class="card reveal" style="margin-bottom:20px">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:60px">الأولوية</th><th>الإجراء</th><th>الأصل المتأثر</th><th>كيف نتحقق؟</th></tr></thead>
+          <tbody>
+            <tr><td><span class="rec-priority p0">P0</span></td><td><b>تعطيل خيار username map script</b> أو ترقية Samba إلى إصدار مدعوم.</td><td>Samba 3.0.20 · 139/445</td><td>إعادة تشغيل وحدة usermap_script — يجب أن تفشل.</td></tr>
+            <tr><td><span class="rec-priority p0">P0</span></td><td><b>استبدال vsftpd 2.3.4</b> بنسخة رسمية حديثة، وإغلاق المنفذ 6200.</td><td>FTP 21 · CVE-2011-2523</td><td>nmap --script ftp-vsftpd-backdoor.</td></tr>
+            <tr><td><span class="rec-priority p0">P0</span></td><td><b>إغلاق bindshell 1524</b> والخدمات غير الضرورية فوراً.</td><td>المنافذ 1524، 512، 513، 514</td><td>انخفاض المنافذ المفتوحة إلى الحد الأدنى.</td></tr>
+            <tr><td><span class="rec-priority p1">P1</span></td><td><b>استبدال Telnet وFTP</b> بـ SSH/SFTP مع مفاتيح، وتعطيل النقل النصي.</td><td>21، 23</td><td>فحص الحزم — لا بيانات صريحة.</td></tr>
+            <tr><td><span class="rec-priority p1">P1</span></td><td><b>ترقية الخدمات القديمة</b>: Apache/PHP، MySQL، UnrealIRCd، distccd، Tomcat.</td><td>80، 3306، 6667، 3632، 8180</td><td>مطابقة الإصدارات مع آخر تحديث.</td></tr>
+            <tr><td><span class="rec-priority p1">P1</span></td><td><b>تقسيم الشبكة وجدار حماية</b> يمنع الوصول غير المصرح بين الأجهزة.</td><td>labnet بالكامل</td><td>اختبار اتصال من عقدة غير مصرح بها.</td></tr>
+            <tr><td><span class="rec-priority p2">P2</span></td><td><b>مراقبة وكشف</b>: IDS/IPS وتنبيهات على SMB الغريب ومحاولات RCE.</td><td>كل الشبكة</td><td>محاكاة هجوم والتأكد من التنبيه.</td></tr>
+            <tr><td><span class="rec-priority p2">P2</span></td><td><b>سياسة كلمات مرور</b> وقصر الصلاحيات ومراجعة الحسابات الافتراضية.</td><td>msfadmin وغيرها</td><td>تدقيق الحسابات واختبار كلمات المرور.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-shield"/></svg>قائمة التحصين السريع</h3>
+        <div class="checklist" style="margin-top:14px">
+          <div class="check off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-warn"/></svg>إغلاق المنافذ غير المستخدمة</div>
+          <div class="check off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-warn"/></svg>تعطيل Telnet وFTP</div>
+          <div class="check off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-warn"/></svg>ترقية Samba</div>
+          <div class="check off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-warn"/></svg>إزالة vsftpd المخترق</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>استخدام SSH بمفاتيح</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>مراجعة الحسابات الافتراضية</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>تفعيل التسجيل والمراقبة</div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg>نسخ احتياطي واختبار الاستعادة</div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-clock"/></svg>خطة التحقق بعد الإصلاح</h3>
+        <ol style="margin:12px 0 0;padding-right:20px;color:#cbd5e1;font-size:13.5px;line-height:2.1">
+          <li>إعادة تشغيل فحص Nmap للتأكد من إغلاق المنافذ.</li>
+          <li>إعادة فحص OpenVAS ومقارنة النتائج قبل/بعد.</li>
+          <li>محاولة تنفيذ وحدة Samba مرة أخرى — يجب أن تفشل.</li>
+          <li>التقاط PCAP جديد للتأكد من اختفاء النقل النصي.</li>
+          <li>توثيق النتائج وتحديث سجل المخاطر.</li>
+        </ol>
+        <div class="callout success" style="margin-top:16px;padding:14px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-check"/></svg>
+          <div><p style="margin:0">معيار الإغلاق: عدم تكرار أي من النتائج الحرجة في فحص التحقق التالي.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCLUSION ============ -->
+<section id="conclusion">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="phase-tag"><span class="num">09</span>Conclusion</div>
+        <h2>الخاتمة ومخرجات التسليم</h2>
+        <p>أثبت التقييم أن الشبكة غير الآمنة لا تحتاج إلى ثغرة معقدة: خدمة قديمة واحدة مكشوفة تكفي للوصول الكامل.</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-bottom:20px">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-flag"/></svg>الخلاصة</h3>
+      <p class="card-sub" style="font-size:15px;line-height:2;color:#cbd5e1;margin-top:10px">
+        نجح المشروع في تنفيذ سلسلة تقييم أمني كاملة: اكتشف Nmap 25 خدمة مفتوحة، وأظهر Wireshark نقل بيانات الدخول بدون تشفير،
+        وكشف OpenVAS عن ثغرات حرجة، ثم أكّد Metasploit إمكانية الوصول إلى <b style="color:#fff">root shell</b> عبر Samba.
+        الرسالة الأساسية: <b style="color:#fff">تحديث الخدمات وتقليل سطح الهجوم وإغلاق البروتوكولات القديمة</b> يمنع هذا المسار بالكامل.
+      </p>
+    </div>
+
+    <div class="deliv-grid" style="margin-bottom:20px">
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-file"/></svg></div><div><b>نتائج Nmap</b><span>nmap_full.xml / .nmap</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-eye"/></svg></div><div><b>ملف PCAP</b><span>lab_traffic.pcap</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bug"/></svg></div><div><b>تقرير OpenVAS</b><span>openvas/report.xml</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bolt"/></svg></div><div><b>أدلة Metasploit</b><span>msf_samba.log + shots</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-book"/></svg></div><div><b>التقرير النهائي</b><span>هذه الصفحة + PDF</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chart"/></svg></div><div><b>العرض التقديمي</b><span>presentation/*.pptx</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-file"/></svg></div><div><b>تقارير المراحل المستقلة</b><span>Nmap · Wireshark · OpenVAS · Metasploit</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+      <div class="deliv reveal"><div class="dic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bolt"/></svg></div><div><b>منصة العرض الحيّة</b><span>CyberLab Live · /start_live_demo.sh</span></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-check"/></svg></span></div>
+    </div>
+
+    <div class="team">
+      <div class="member reveal"><div class="avatar">01</div><b>عضو الفريق الأول</b><span>الاستطلاع وNmap</span></div>
+      <div class="member reveal"><div class="avatar">02</div><b>عضو الفريق الثاني</b><span>تحليل الحركة</span></div>
+      <div class="member reveal"><div class="avatar">03</div><b>عضو الفريق الثالث</b><span>OpenVAS والتقييم</span></div>
+      <div class="member reveal"><div class="avatar">04</div><b>عضو الفريق الرابع</b><span>Metasploit والتقرير</span></div>
+    </div>
+
+    <div class="callout info reveal" style="margin-top:20px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-shield"/></svg>
+      <div><h4>إخلاء مسؤولية وأخلاقيات</h4><p>جميع الاختبارات نُفّذت على شبكة معملية افتراضية معزولة ومصرّح بها ضمن متطلبات المقرر. لا تُطبّق أي من هذه الخطوات على شبكات أو أجهزة لا تملك تصريحاً كتابياً باختبارها.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#031018" stroke-width="2"><use href="#i-shield"/></svg></div><b>CyberLab · التقييم الأمني للشبكات</b></div>
+      <div>مقرر أساسيات الأمن السيبراني — المشروع العملي · ديسمبر 2026</div>
+      <div>Nmap · Wireshark · OpenVAS · Metasploit</div>
+    </div>
+  </div>
+</footer>
+</main>
+
+<div class="lightbox" id="lightbox"><button class="close" id="lbClose">×</button><img id="lbImg" src="" alt=""></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

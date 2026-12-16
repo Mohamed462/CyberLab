@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+<circle cx="210.0" cy="210.0" r="172.0" fill="none" stroke="#16213a" stroke-width="44"/>
+<circle cx="210.0" cy="210.0" r="172.0" fill="none" stroke="#fb7185" stroke-width="44" stroke-dasharray="135.09 945.62" stroke-dashoffset="-0.00" transform="rotate(-90 210.0 210.0)" stroke-linecap="butt"/><circle cx="210.0" cy="210.0" r="172.0" fill="none" stroke="#fb923c" stroke-width="44" stroke-dasharray="303.95 776.76" stroke-dashoffset="-135.09" transform="rotate(-90 210.0 210.0)" stroke-linecap="butt"/><circle cx="210.0" cy="210.0" r="172.0" fill="none" stroke="#fbbf24" stroke-width="44" stroke-dasharray="405.27 675.44" stroke-dashoffset="-439.04" transform="rotate(-90 210.0 210.0)" stroke-linecap="butt"/><circle cx="210.0" cy="210.0" r="172.0" fill="none" stroke="#34d399" stroke-width="44" stroke-dasharray="236.40 844.30" stroke-dashoffset="-844.30" transform="rotate(-90 210.0 210.0)" stroke-linecap="butt"/>
+<text x="210.0" y="206.0" text-anchor="middle" fill="#e2e8f0" font-family="Tajawal, Almarai, 'DejaVu Sans', sans-serif" font-size="54" font-weight="900">32</text>
+<text x="210.0" y="244.0" text-anchor="middle" fill="#94a3b8" font-family="Tajawal, Almarai, 'DejaVu Sans', sans-serif" font-size="17">ثغرة</text>
+</svg>

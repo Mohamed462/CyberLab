@@ -1,0 +1,7 @@
+[sudo] password for kali: Running as root. Switching to user '_gvm' and group '_gvm'.
+Trying to acquire lock on /var/lib/gvm/feed-update.lock
+Acquired lock on /var/lib/gvm/feed-update.lock
+⠋ Downloading scan configs from 
+rsync://feed.community.greenbone.net/community/data-feed/24.10/scan-configs/ to 
+/var/lib/gvm/data-objects/gvmd/scan-configsReleasing lock on /var/lib/gvm/feed-update.lock
+

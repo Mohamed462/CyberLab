@@ -1,0 +1,11 @@
+[sudo] password for kali: Running as root. Switching to user '_gvm' and group '_gvm'.
+Trying to acquire lock on /var/lib/gvm/feed-update.lock
+Acquired lock on /var/lib/gvm/feed-update.lock
+⠋ Downloading gvmd data from 
+rsync://feed.community.greenbone.net/community/data-feed/24.10/ to 
+/var/lib/gvm/data-objects/gvmdrsync: connection unexpectedly closed (0 bytes received so far) [Receiver]
+rsync error: error in rsync protocol data stream (code 12) at io.c(232) 
+[Receiver=3.4.4]
+
+Releasing lock on /var/lib/gvm/feed-update.lock
+

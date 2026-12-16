@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Editor / OS
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local secrets (kept out of the repo)
+.env
+platform/.env
+
+# Live-demo generated runs (real outputs generated at demo time)
+platform/runs/

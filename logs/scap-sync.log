@@ -1,0 +1,12 @@
+[sudo] password for kali: Running as root. Switching to user '_gvm' and group '_gvm'.
+Trying to acquire lock on /var/lib/gvm/feed-update.lock
+Acquired lock on /var/lib/gvm/feed-update.lock
+⠋ Downloading SCAP data from 
+rsync://feed.community.greenbone.net/community/vulnerability-feed/24.10/scap-dat
+a/ to /var/lib/gvm/scap-datarsync:  read error: Connection reset by peer (104)
+rsync error: error in socket IO (code 10) at io.c(807) 
+rsync: connection unexpectedly closed (1565 bytes received so far) 
+rsync error: error in rsync protocol data stream (code 12) at io.c(232) 
+
+Releasing lock on /var/lib/gvm/feed-update.lock
+

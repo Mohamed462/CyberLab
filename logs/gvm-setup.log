@@ -1,0 +1,76 @@
+[sudo] password for kali: This script is provided and maintained by Debian and Kali.
+ If you find any issue in this script, please report it directly to Debian or Kali
+
+[01;32m[>][00m Starting PostgreSQL service
+
+[01;32m[>][00m Creating GVM's certificate files
+
+[01;32m[>][00m Creating PostgreSQL database
+[01;33m[i][00m User _gvm already exists in PostgreSQL
+
+[01;32m[*][00m Creating database
+
+[01;32m[*][00m Creating permissions
+CREATE ROLE
+
+[01;32m[*][00m Applying permissions
+GRANT ROLE
+
+[01;32m[*][00m Creating extension uuid-ossp
+CREATE EXTENSION
+
+[01;32m[*][00m Creating extension pgcrypto
+CREATE EXTENSION
+
+[01;32m[*][00m Creating extension pg-gvm
+CREATE EXTENSION
+[01;32m[>][00m Migrating database
+[01;32m[>][00m Checking for GVM admin user
+[01;32m[*][00m Creating user admin for gvm
+[01;32m[*][00m Please note the generated admin password
+[01;32m[*][00m User created with password 'REDACTED_GVM_PASSWORD'.
+[01;32m[*][00m Configure Feed Import Owner
+[01;32m[*][00m Define Feed Import Owner
+[01;32m[*][00m Update GVM feeds
+Running as root. Switching to user '_gvm' and group '_gvm'.
+Trying to acquire lock on /var/lib/openvas/feed-update.lock
+Acquired lock on /var/lib/openvas/feed-update.lock
+⠋ Downloading Notus files from 
+rsync://feed.community.greenbone.net/community/vulnerability-feed/24.10/vt-data/
+notus/ to /var/lib/notus⠋ Downloading NASL files from 
+rsync://feed.community.greenbone.net/community/vulnerability-feed/24.10/vt-data/
+nasl/ to /var/lib/openvas/pluginsReleasing lock on /var/lib/openvas/feed-update.lock
+
+Trying to acquire lock on /var/lib/gvm/feed-update.lock
+Acquired lock on /var/lib/gvm/feed-update.lock
+⠋ Downloading SCAP data from 
+rsync://feed.community.greenbone.net/community/vulnerability-feed/24.10/scap-dat
+a/ to /var/lib/gvm/scap-datarsync:  read error: Connection reset by peer (104)
+rsync error: error in socket IO (code 10) at io.c(807) 
+rsync: connection unexpectedly closed (2153 bytes received so far) 
+rsync error: error in rsync protocol data stream (code 12) at io.c(232) 
+
+⠋ Downloading CERT-Bund data from 
+rsync://feed.community.greenbone.net/community/vulnerability-feed/24.10/cert-dat
+a/ to /var/lib/gvm/cert-data[Receiver] io timeout after 10 seconds -- exiting
+rsync error: timeout in data send/receive (code 30) at io.c(201) 
+[Receiver=3.4.4]
+
+⠋ Downloading gvmd data from 
+rsync://feed.community.greenbone.net/community/data-feed/24.10/ to 
+/var/lib/gvm/data-objects/gvmdrsync: [Receiver] safe_read failed to read 1 bytes: Connection reset by peer 
+(104)
+rsync error: error in rsync protocol data stream (code 12) at io.c(283) 
+[Receiver=3.4.4]
+
+Releasing lock on /var/lib/gvm/feed-update.lock
+
+[01;32m[*][00m Checking Default scanner
+08b69003-5fc2-4037-a479-93b440211c73  OpenVAS  /run/ospd/ospd-openvas.sock  0  OpenVAS Default
+[01;33m[i][00m No need to alter default scanner
+
+[01;32m[+][00m Done
+[01;32m[*][00m Please note the password for the admin user
+[01;32m[*][00m User created with password 'REDACTED_GVM_PASSWORD'.
+
+[01;32m[>][00m You can now run gvm-check-setup to make sure everything is correctly configured

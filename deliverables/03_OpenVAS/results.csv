@@ -1,0 +1,160 @@
+﻿CVSS,Severity,Name,CVE,Port,Host,Family,Solution
+10.0,critical,Distributed Ruby (dRuby/DRb) Multiple RCE Vulnerabilities,,8787/tcp,172.28.0.10,Gain a shell remotely,"Administrators of environments that rely on Distributed Ruby should ensure that appropriate controls are in place. Code-level controls may include: - Implementing taint on untrusted input - Setting $SAFE levels appropriately (>=2 is recommended if untrusted hosts are allowed to submit Ruby commands,"
+10.0,critical,Operating System (OS) End of Life (EOL) Detection,,general/tcp,172.28.0.10,General,Update the OS on the remote host to a version which is still supported and receiving security updates by the vendor. Note / Important: Please create an override for this result if the target host is a: - Windows system with Extended Security Updates (ESU) - System with additional 3rd-party / non-ven
+10.0,critical,Possible Backdoor: Ingreslock,,1524/tcp,172.28.0.10,Gain a shell remotely,A whole cleanup of the infected system is recommended.
+10.0,critical,TWiki < 4.2.4 Multiple XSS / Command Execution Vulnerabilities,"CVE-2008-5304, CVE-2008-5305",80/tcp,172.28.0.10,Web application abuses,Update to version 4.2.4 or later.
+10.0,critical,The rexec service is running,CVE-1999-0618,512/tcp,172.28.0.10,Useless services,Disable the rexec service and use alternatives like SSH instead.
+10.0,critical,rlogin Passwordless Login,,513/tcp,172.28.0.10,Gain a shell remotely,Disable the rlogin service and use alternatives like SSH instead.
+9.8,critical,Apache Tomcat AJP RCE Vulnerability (Ghostcat) - Active Check,CVE-2020-1938,8009/tcp,172.28.0.10,Web Servers,"- Update Apache Tomcat to version 7.0.100, 8.5.51, 9.0.31 or later - For other products using Tomcat please contact the vendor for more information on fixed versions"
+9.8,critical,MySQL / MariaDB Default Credentials (MySQL Protocol),"CVE-2001-0645, CVE-2002-1809",3306/tcp,172.28.0.10,Default Accounts,- Change the password as soon as possible - Contact the vendor for other possible fixes / updates
+9.3,critical,DistCC RCE Vulnerability (CVE-2004-2687),CVE-2004-2687,3632/tcp,172.28.0.10,Gain a shell remotely,Vendor updates are available. Please see the references for more information. For more information about DistCC's security see the references.
+9.0,critical,PostgreSQL Default Credentials (PostgreSQL Protocol),,5432/tcp,172.28.0.10,Default Accounts,Change the password as soon as possible.
+9.0,critical,VNC Brute Force Login,CVE-2026-65313,5900/tcp,172.28.0.10,Brute force attacks,Change the password to something hard to guess or enable password protection at all.
+8.1,high,UnrealIRCd Authentication Spoofing Vulnerability (Sep 2016),CVE-2016-7144,6697/tcp,172.28.0.10,General,"Update to version 3.2.10.7, 4.0.6 or later."
+7.5,high,EasyPHP Webserver <= 12.1 Multiple Vulnerabilities (HTTP) - Active Check,,80/tcp,172.28.0.10,Web Servers,"No known solution was made available for at least one year since the disclosure of this vulnerability. Likely none will be provided anymore. General solution options are to upgrade to a newer release, disable respective features, remove the product or replace the product by another one."
+7.5,high,FTP Brute Force Logins With Default Credentials Reporting,"CVE-2013-7404, CVE-1999-0501",21/tcp,172.28.0.10,Brute force attacks,Change the password as soon as possible.
+7.5,high,FTP Brute Force Logins With Default Credentials Reporting,"CVE-2013-7404, CVE-1999-0501",2121/tcp,172.28.0.10,Brute force attacks,Change the password as soon as possible.
+7.5,high,Java RMI Server Insecure Default Configuration RCE Vulnerability - Active Check,CVE-2011-3556,1099/tcp,172.28.0.10,Gain a shell remotely,Disable class-loading. Please contact the vendor of the affected system for additional guidance.
+7.5,high,"PHP < 5.3.13, 5.4.x < 5.4.3 Multiple Vulnerabilities - Active Check","CVE-2012-1823, CVE-2012-2311",80/tcp,172.28.0.10,Web application abuses,"PHP: Update to version 5.3.13, 5.4.3 or later - Other products / applications: Please contact the vendor for a solution"
+7.5,high,Test HTTP dangerous methods,,80/tcp,172.28.0.10,Web Servers,Use access restrictions to these dangerous HTTP methods or disable them completely.
+7.5,high,The rlogin service is running,CVE-1999-0651,513/tcp,172.28.0.10,Useless services,Disable the rlogin service and use alternatives like SSH instead.
+7.5,high,UnrealIRCd Backdoor Detection (Jun 2010) - Active Check,CVE-2010-2075,6697/tcp,172.28.0.10,Malware,Install the latest version of unrealircd and check signatures of software you're installing.
+7.5,high,rsh Unencrypted Cleartext Login,CVE-1999-0651,514/tcp,172.28.0.10,Useless services,Disable the rsh service and use alternatives like SSH instead.
+7.4,high,SSL/TLS: OpenSSL CCS Man in the Middle Security Bypass Vulnerability,CVE-2014-0224,5432/tcp,172.28.0.10,SSL and TLS,Updates are available. Please see the references for more information.
+6.8,medium,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,"CVE-2011-0411, CVE-2011-1430",25/tcp,172.28.0.10,SMTP problems,Updates are available. Please see the references for more information.
+6.8,medium,TWiki Cross-Site Request Forgery Vulnerability (Sep 2010),CVE-2009-4898,80/tcp,172.28.0.10,Web application abuses,Upgrade to TWiki version 4.3.2 or later.
+6.4,medium,Anonymous FTP Login Reporting,CVE-1999-0497,21/tcp,172.28.0.10,FTP,"If you do not want to share files, you should disable anonymous logins."
+6.1,medium,TWiki < 6.1.0 XSS Vulnerability,CVE-2018-20212,80/tcp,172.28.0.10,Web application abuses,Update to version 6.1.0 or later.
+6.1,medium,jQuery < 1.9.0 XSS Vulnerability,CVE-2012-6708,80/tcp,172.28.0.10,Web application abuses,Update to version 1.9.0 or later.
+6.0,medium,Samba 3.0.0 <= 3.0.25rc3 MS-RPC Remote Shell Command Execution Vulnerability - Active Check,CVE-2007-2447,445/tcp,172.28.0.10,Gain a shell remotely,Updates are available. Please see the referenced vendor advisory.
+6.0,medium,TWiki CSRF Vulnerability,CVE-2009-1339,80/tcp,172.28.0.10,Web application abuses,Upgrade to version 4.3.1 or later.
+5.9,medium,SSL/TLS: Deprecated SSLv2 and SSLv3 Protocol Detection,"CVE-2016-0800, CVE-2014-3566",25/tcp,172.28.0.10,SSL and TLS,It is recommended to disable the deprecated SSLv2 and/or SSLv3 protocols in favor of the TLSv1.2+ protocols. Please see the references for more resources supporting you with this task.
+5.9,medium,SSL/TLS: Deprecated SSLv2 and SSLv3 Protocol Detection,"CVE-2016-0800, CVE-2014-3566",5432/tcp,172.28.0.10,SSL and TLS,It is recommended to disable the deprecated SSLv2 and/or SSLv3 protocols in favor of the TLSv1.2+ protocols. Please see the references for more resources supporting you with this task.
+5.9,medium,SSL/TLS: Report Weak Cipher Suites,"CVE-2013-2566, CVE-2015-2808",5432/tcp,172.28.0.10,SSL and TLS,The configuration of this services should be changed so that it does not accept the listed weak cipher suites anymore. Please see the references for more resources supporting you with this task.
+5.8,medium,HTTP Debugging Methods (TRACE/TRACK) Enabled,"CVE-2003-1567, CVE-2004-2320",80/tcp,172.28.0.10,Web Servers,Disable the TRACE and TRACK methods in your web server configuration. Please see the manual of your web server or the references for more information.
+5.3,medium,SSL/TLS: Server Certificate / Certificate in Chain with RSA keys less than 2048 bits,,25/tcp,172.28.0.10,SSL and TLS,Replace the certificate with a stronger key and reissue the certificates it signed.
+5.3,medium,SSL/TLS: Server Certificate / Certificate in Chain with RSA keys less than 2048 bits,,5432/tcp,172.28.0.10,SSL and TLS,Replace the certificate with a stronger key and reissue the certificates it signed.
+5.3,medium,Weak Host Key Algorithm(s) (SSH),,22/tcp,172.28.0.10,SSL and TLS,Disable the reported weak host key algorithm(s).
+5.3,medium,Weak Key Exchange (KEX) Algorithm(s) Supported (SSH),,22/tcp,172.28.0.10,SSL and TLS,"Disable the reported weak KEX algorithm(s) - 1024-bit MODP group / prime KEX algorithms: Alternatively use elliptic-curve Diffie-Hellmann in general, e.g. Curve 25519."
+5.3,medium,phpinfo() Output Reporting (HTTP),"CVE-2008-0149, CVE-2023-49282",80/tcp,172.28.0.10,Web application abuses,Delete the listed files or restrict access to them.
+5.0,medium,/doc directory browsable,CVE-1999-0678,80/tcp,172.28.0.10,Web application abuses,"Use access restrictions for the /doc directory. If you use Apache you might use this in your access.conf: <Directory /usr/doc> AllowOverride None order deny, allow deny from all allow from localhost </Directory>"
+5.0,medium,Check if Mailserver answer to VRFY and EXPN requests,,25/tcp,172.28.0.10,SMTP problems,"Disable VRFY and/or EXPN on your Mailserver. For postfix add 'disable_vrfy_command=yes' in 'main.cf'. For Sendmail add the option 'O PrivacyOptions=goaway'. It is suggested that, if you really want to publish this type of information, you use a mechanism that legitimate users actually know about, su"
+5.0,medium,QWikiwiki directory traversal vulnerability,CVE-2005-0283,80/tcp,172.28.0.10,Web application abuses,"No known solution was made available for at least one year since the disclosure of this vulnerability. Likely none will be provided anymore. General solution options are to upgrade to a newer release, disable respective features, remove the product or replace the product by another one."
+5.0,medium,SSL/TLS: Certificate Expired,,5432/tcp,172.28.0.10,SSL and TLS,Replace the SSL/TLS certificate by a new one.
+5.0,medium,SSL/TLS: Certificate Expired,,25/tcp,172.28.0.10,SSL and TLS,Replace the SSL/TLS certificate by a new one.
+5.0,medium,"SSL/TLS: Renegotiation DoS Vulnerability (CVE-2011-1473, CVE-2011-5094)","CVE-2011-1473, CVE-2011-5094",25/tcp,172.28.0.10,SSL and TLS,Users should contact their vendors for specific patch information. A general solution is to remove/disable renegotiation capabilities altogether from/in the affected SSL/TLS service.
+5.0,medium,"SSL/TLS: Renegotiation DoS Vulnerability (CVE-2011-1473, CVE-2011-5094)","CVE-2011-1473, CVE-2011-5094",5432/tcp,172.28.0.10,SSL and TLS,Users should contact their vendors for specific patch information. A general solution is to remove/disable renegotiation capabilities altogether from/in the affected SSL/TLS service.
+5.0,medium,awiki <= 20100125 Multiple LFI Vulnerabilities - Active Check,,80/tcp,172.28.0.10,Web application abuses,"No known solution was made available for at least one year since the disclosure of this vulnerability. Likely none will be provided anymore. General solution options are to upgrade to a newer release, disable respective features, remove the product or replace the product by another one."
+4.8,medium,Cleartext Transmission of Sensitive Information via HTTP,,80/tcp,172.28.0.10,Web application abuses,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection. Additionally make sure the host / application is redirecting all users to the secured SSL/TLS connection before allowing to input sensitive data into the mentioned functions.
+4.8,medium,FTP Unencrypted Cleartext Login,,21/tcp,172.28.0.10,General,Enable FTPS or enforce the connection via the 'AUTH TLS' command. Please see the manual of the FTP service for more information.
+4.8,medium,FTP Unencrypted Cleartext Login,,2121/tcp,172.28.0.10,General,Enable FTPS or enforce the connection via the 'AUTH TLS' command. Please see the manual of the FTP service for more information.
+4.8,medium,Telnet Unencrypted Cleartext Login,,23/tcp,172.28.0.10,General,Replace Telnet with a protocol like SSH which supports encrypted connections.
+4.8,medium,VNC Server Unencrypted Data Transmission,,5900/tcp,172.28.0.10,General,Run the session over an encrypted channel provided by IPsec [RFC4301] or SSH [RFC4254]. Some VNC server vendors are also providing more secure Security Types within their products.
+4.3,medium,Apache HTTP Server 'httpOnly' Cookie Information Disclosure Vulnerability,CVE-2012-0053,80/tcp,172.28.0.10,Web Servers,Update to Apache HTTP Server version 2.2.22 or later.
+4.3,medium,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"CVE-2011-3389, CVE-2015-0204",5432/tcp,172.28.0.10,SSL and TLS,It is recommended to disable the deprecated TLSv1.0 and/or TLSv1.1 protocols in favor of the TLSv1.2+ protocols. Please see the references for more resources supporting you with this task.
+4.3,medium,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"CVE-2011-3389, CVE-2015-0204",25/tcp,172.28.0.10,SSL and TLS,It is recommended to disable the deprecated TLSv1.0 and/or TLSv1.1 protocols in favor of the TLSv1.2+ protocols. Please see the references for more resources supporting you with this task.
+4.3,medium,SSL/TLS: RSA Temporary Key Handling 'RSA_EXPORT' Downgrade Issue (FREAK),CVE-2015-0204,25/tcp,172.28.0.10,SSL and TLS,"- Remove support for 'RSA_EXPORT' cipher suites from the service. Please see the references for more resources supporting you with this task. - If the service is using OpenSSL: Update to version 0.9.8zd, 1.0.0p, 1.0.1k or later."
+4.3,medium,Weak Encryption Algorithm(s) Supported (SSH),,22/tcp,172.28.0.10,SSL and TLS,Disable the reported weak encryption algorithm(s).
+4.3,medium,jQuery < 1.6.3 XSS Vulnerability,CVE-2011-4969,80/tcp,172.28.0.10,Web application abuses,Update to version 1.6.3 or later.
+4.3,medium,phpMyAdmin 'error.php' Cross Site Scripting Vulnerability,CVE-2010-4480,80/tcp,172.28.0.10,Web application abuses,"No known solution was made available for at least one year since the disclosure of this vulnerability. Likely none will be provided anymore. General solution options are to upgrade to a newer release, disable respective features, remove the product or replace the product by another one."
+4.0,medium,SSL/TLS: Certificate Signed Using A Weak Signature Algorithm,,5432/tcp,172.28.0.10,SSL and TLS,"Servers that use SSL/TLS certificates signed with a weak SHA-1, MD5, MD4 or MD2 hashing algorithm will need to obtain new SHA-2 signed SSL/TLS certificates to avoid web browser SSL/TLS certificate warnings."
+4.0,medium,SSL/TLS: Certificate Signed Using A Weak Signature Algorithm,,25/tcp,172.28.0.10,SSL and TLS,"Servers that use SSL/TLS certificates signed with a weak SHA-1, MD5, MD4 or MD2 hashing algorithm will need to obtain new SHA-2 signed SSL/TLS certificates to avoid web browser SSL/TLS certificate warnings."
+4.0,medium,SSL/TLS: Diffie-Hellman Key Exchange Insufficient DH Group Strength Vulnerability,,25/tcp,172.28.0.10,SSL and TLS,"- Deploy (Ephemeral) Elliptic-Curve Diffie-Hellman (ECDHE) or use a 2048-bit or stronger Diffie-Hellman group. Please see the references for more resources supporting you with this task. - For Apache Web Servers: Beginning with version 2.4.7, mod_ssl will use DH parameters which include primes with "
+4.0,medium,SSL/TLS: Diffie-Hellman Key Exchange Insufficient DH Group Strength Vulnerability,,5432/tcp,172.28.0.10,SSL and TLS,"- Deploy (Ephemeral) Elliptic-Curve Diffie-Hellman (ECDHE) or use a 2048-bit or stronger Diffie-Hellman group. Please see the references for more resources supporting you with this task. - For Apache Web Servers: Beginning with version 2.4.7, mod_ssl will use DH parameters which include primes with "
+3.7,low,SSL/TLS: 'DHE_EXPORT' MITM Security Bypass Vulnerability (LogJam),CVE-2015-4000,25/tcp,172.28.0.10,SSL and TLS,"- Remove support for 'DHE_EXPORT' cipher suites from the service. Please see the references for more resources supporting you with this task. - If the service is using OpenSSL: Update to version 1.0.1n, 1.0.2b or later."
+3.4,low,SSL/TLS: SSLv3 Protocol CBC Cipher Suites Information Disclosure Vulnerability (POODLE),CVE-2014-3566,25/tcp,172.28.0.10,SSL and TLS,Possible Mitigations are: - Disable SSLv3 - Disable cipher suites supporting CBC cipher modes - Enable TLS_FALLBACK_SCSV if the service is providing TLSv1.0+
+3.4,low,SSL/TLS: SSLv3 Protocol CBC Cipher Suites Information Disclosure Vulnerability (POODLE),CVE-2014-3566,5432/tcp,172.28.0.10,SSL and TLS,Possible Mitigations are: - Disable SSLv3 - Disable cipher suites supporting CBC cipher modes - Enable TLS_FALLBACK_SCSV if the service is providing TLSv1.0+
+2.6,low,TCP Timestamps Information Disclosure,,general/tcp,172.28.0.10,General,"To disable TCP timestamps on linux add the line 'net.ipv4.tcp_timestamps = 0' to /etc/sysctl.conf. Execute 'sysctl -p' to apply the settings at runtime. To disable TCP timestamps on Windows execute 'netsh int tcp set global timestamps=disabled' Starting with Windows Server 2008 and Vista, the timest"
+2.6,low,Weak MAC Algorithm(s) Supported (SSH),,22/tcp,172.28.0.10,SSL and TLS,Disable the reported weak MAC algorithm(s).
+2.1,low,ICMP Timestamp Reply Information Disclosure,CVE-1999-0524,general/icmp,172.28.0.10,General,"Various mitigations are possible: - Disable the support for ICMP timestamp on the remote host completely - Protect the remote host by a firewall, and block ICMP packets passing through the firewall in either direction (either completely or only for untrusted networks)"
+0.0,log,'favicon.ico' Based Fingerprinting (HTTP),,80/tcp,172.28.0.10,Web application abuses,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Apache HTTP Server Detection Consolidation,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Apache JServ Protocol (AJP) v1.3 Detection (TCP),,8009/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,CPE Inventory,,general/CPE-T,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Check open ports,,6200/tcp,172.28.0.10,General,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Database Open Access Information Disclosure Vulnerability,,3306/tcp,172.28.0.10,Databases,Restrict database access to remote systems. Please see the manual of the affected database server for more information.
+0.0,log,DistCC Detection,,3632/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,FTP Banner Detection,,2121/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,FTP Banner Detection,,21/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,HTTP Security Headers Detection,,80/tcp,172.28.0.10,Web application abuses,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,HTTP Server Banner Enumeration,,80/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,HTTP Server type and version,,80/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Hostname Determination Reporting,,general/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,IP Forwarding Enabled - Active Check,CVE-1999-0511,general/tcp,172.28.0.10,General,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,IRC Server Detection (IRC),,6697/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,MariaDB / Oracle MySQL Detection (MySQL Protocol),,3306/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Microsoft SMB Signing Disabled,,445/tcp,172.28.0.10,Windows,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Microsoft Windows SMB Accessible Shares,,445/tcp,172.28.0.10,Windows,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,OS Detection Consolidation and Reporting,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Obtain list of all port mapper registered programs via RPC,,111/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,OpenSSH Detection Consolidation,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,PHP Detection Consolidation,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,PQC Key Exchange (KEX) Algorithm(s) Missing (SSH),,22/tcp,172.28.0.10,SSL and TLS,Update the remote SSH server to a version supporting PQC KEX algorithms (e.g. OpenSSH 8.9 or later) and enable relevant PQC KEX algorithms accordingly. Please see the references/manual of the remote SSH server and/or contact the vendor of it for more support.
+0.0,log,Postfix SMTP Server Detection (SMTP),,25/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,PostgreSQL Detection (TCP),,5432/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,PostgreSQL Detection Consolidation,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,ProFTPD Detection Consolidation,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,RMI Registry Service Detection,,1099/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,RPC Portmapper Service Detection (TCP),CVE-1999-0632,111/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMB Login Successful For Authenticated Checks,,445/tcp,172.28.0.10,Windows,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMB NativeLanMan,,445/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMB Remote Version Detection,,445/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMB log in,,445/tcp,172.28.0.10,Windows,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMB/CIFS Server Detection,,445/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMB/CIFS Server Detection,,139/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMBv1 Enabled - Active Check,,445/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SMTP Server type and version,,25/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSH Protocol Algorithms Supported,,22/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSH Protocol Versions Supported,,22/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSH Server type and version,,22/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Certificate - Self-Signed Certificate Detection,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Certificate - Self-Signed Certificate Detection,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Collect and Report Certificate Details,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Collect and Report Certificate Details,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: FTP Missing Support For AUTH TLS,,21/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: FTP Missing Support For AUTH TLS,,2121/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Hostname discovery from server certificate,,general/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: PostgreSQL SSL/TLS Support Detection (PostgreSQL Protocol),,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Medium Cipher Suites,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Medium Cipher Suites,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Non Weak Cipher Suites,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Non Weak Cipher Suites,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Perfect Forward Secrecy (PFS) Cipher Suites,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Perfect Forward Secrecy (PFS) Cipher Suites,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Supported Cipher Suites,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Supported Cipher Suites,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Report Weak Cipher Suites,"CVE-2013-2566, CVE-2015-2808",25/tcp,172.28.0.10,SSL and TLS,The configuration of this services should be changed so that it does not accept the listed weak cipher suites anymore. Please see the references for more resources supporting you with this task.
+0.0,log,SSL/TLS: SMTP 'STARTTLS' Command Detection,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Safe/Secure Renegotiation Support Status,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Safe/Secure Renegotiation Support Status,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Untrusted Certificate Detection,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Untrusted Certificate Detection,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Version Detection,,5432/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,SSL/TLS: Version Detection,,25/tcp,172.28.0.10,SSL and TLS,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Service Detection with 'BINARY' Request,,513/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Service Detection with 'BINARY' Request,,512/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Service Detection with 'GET' Request,,1524/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Service Detection with 'GET' Request,,8787/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Service Detection with 'GET' Request,,6697/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,5432/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,22/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,25/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,21/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,3306/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,80/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,23/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Services,,2121/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,TWiki Version Detection,,80/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Telnet Banner Reporting,,23/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Telnet Service Detection,,23/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Traceroute,,general/tcp,172.28.0.10,General,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Unknown OS and Service Banner Reporting,,6200/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,UnrealIRCd Detection (IRC),,6697/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,VNC Server and Protocol Version Detection (TCP),,5900/tcp,172.28.0.10,Service detection,"Make sure the use of this software is done in accordance with your corporate security policy, filter incoming traffic to this port."
+0.0,log,VNC Supported 'security types' Detection (TCP),,5900/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,Web Application Scanning Consolidation / Info Reporting,,80/tcp,172.28.0.10,Web application abuses,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,jQuery Detection Consolidation,,general/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,phpMyAdmin Detection (HTTP),,80/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,rexec Detection,,512/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,rsh Service Detection,,514/tcp,172.28.0.10,Service detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.
+0.0,log,vsftpd FTP Server Detection (FTP),,21/tcp,172.28.0.10,Product detection,تحديث الخدمة إلى إصدار مدعوم وتقييد الوصول للمنفذ.

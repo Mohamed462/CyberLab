@@ -1,0 +1,7 @@
+Running as root. Switching to user '_gvm' and group '_gvm'.
+Trying to acquire lock on /var/lib/gvm/feed-update.lock
+Acquired lock on /var/lib/gvm/feed-update.lock
+⠋ Downloading CERT-Bund data from 
+rsync://feed.community.greenbone.net/community/vulnerability-feed/24.10/cert-dat
+a/ to /var/lib/gvm/cert-dataReleasing lock on /var/lib/gvm/feed-update.lock
+

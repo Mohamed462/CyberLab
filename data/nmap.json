@@ -1,0 +1,319 @@
+{
+ "host": "172.28.0.10",
+ "hostname": "metasploitable",
+ "mac": "56:FB:78:03:8C:22",
+ "os": [
+  {
+   "name": "Linux 4.15 - 5.19",
+   "accuracy": "97"
+  },
+  {
+   "name": "Linux 6.18",
+   "accuracy": "94"
+  },
+  {
+   "name": "Android 11 (Linux 4.9)",
+   "accuracy": "93"
+  },
+  {
+   "name": "Android 12 (Linux 5.4)",
+   "accuracy": "93"
+  }
+ ],
+ "ports": [
+  {
+   "port": 21,
+   "proto": "tcp",
+   "state": "open",
+   "service": "ftp",
+   "product": "vsftpd",
+   "version": "2.3.4",
+   "extrainfo": "",
+   "tunnel": "",
+   "scripts": {
+    "ftp-anon": "Anonymous FTP login allowed (FTP code 230)",
+    "ftp-syst": "\n  STAT: \nFTP server status:\n     Connected to 172.28.0.1\n     Logged in as ftp\n     TYPE: ASCII\n     No session bandwidth limit\n     Session timeout in seconds is 300\n     Control connection is plain text\n     Data connections will be plain text\n     vsFTPd 2.3.4 - secure, fast, stable\nEnd of status"
+   }
+  },
+  {
+   "port": 22,
+   "proto": "tcp",
+   "state": "open",
+   "service": "ssh",
+   "product": "OpenSSH",
+   "version": "4.7p1 Debian 8ubuntu1",
+   "extrainfo": "protocol 2.0",
+   "tunnel": "",
+   "scripts": {
+    "ssh-hostkey": "\n  1024 60:0f:cf:e1:c0:5f:6a:74:d6:90:24:fa:c4:d5:6c:cd (DSA)\n  2048 56:56:24:0f:21:1d:de:a7:2b:ae:61:b1:24:3d:e8:f3 (RSA)"
+   }
+  },
+  {
+   "port": 23,
+   "proto": "tcp",
+   "state": "open",
+   "service": "telnet",
+   "product": "Linux telnetd",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 25,
+   "proto": "tcp",
+   "state": "open",
+   "service": "smtp",
+   "product": "Postfix smtpd",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": "",
+   "scripts": {
+    "ssl-date": "2026-12-13T19:59:15+00:00; -1s from scanner time.",
+    "smtp-commands": "metasploitable.localdomain, PIPELINING, SIZE 10240000, VRFY, ETRN, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN",
+    "sslv2": "\n  SSLv2 supported\n  ciphers: \n    SSL2_DES_64_CBC_WITH_MD5\n    SSL2_RC4_128_WITH_MD5\n    SSL2_RC4_128_EXPORT40_WITH_MD5\n    SSL2_DES_192_EDE3_CBC_WITH_MD5\n    SSL2_RC2_128_CBC_EXPORT40_WITH_MD5\n    SSL2_RC2_128_CBC_WITH_MD5",
+    "ssl-cert": "Subject: commonName=ubuntu804-base.localdomain/organizationName=OCOSA/stateOrProvinceName=There is no such thing outside US/countryName=XX\nNot valid before: 2010-03-17T14:07:45\nNot valid after:  2010-04-16T14:07:45"
+   }
+  },
+  {
+   "port": 80,
+   "proto": "tcp",
+   "state": "open",
+   "service": "http",
+   "product": "Apache httpd",
+   "version": "2.2.8",
+   "extrainfo": "(Ubuntu) DAV/2",
+   "tunnel": "",
+   "scripts": {
+    "http-title": "Metasploitable2 - Linux"
+   }
+  },
+  {
+   "port": 111,
+   "proto": "tcp",
+   "state": "open",
+   "service": "rpcbind",
+   "product": "",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 139,
+   "proto": "tcp",
+   "state": "open",
+   "service": "netbios-ssn",
+   "product": "Samba smbd",
+   "version": "3.X - 4.X",
+   "extrainfo": "workgroup: WORKGROUP",
+   "tunnel": ""
+  },
+  {
+   "port": 445,
+   "proto": "tcp",
+   "state": "open",
+   "service": "netbios-ssn",
+   "product": "Samba smbd",
+   "version": "3.0.20-Debian",
+   "extrainfo": "workgroup: WORKGROUP",
+   "tunnel": ""
+  },
+  {
+   "port": 512,
+   "proto": "tcp",
+   "state": "open",
+   "service": "exec",
+   "product": "netkit-rsh rexecd",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 513,
+   "proto": "tcp",
+   "state": "open",
+   "service": "login",
+   "product": "",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 514,
+   "proto": "tcp",
+   "state": "open",
+   "service": "tcpwrapped",
+   "product": "",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 1099,
+   "proto": "tcp",
+   "state": "open",
+   "service": "java-rmi",
+   "product": "GNU Classpath grmiregistry",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 1524,
+   "proto": "tcp",
+   "state": "open",
+   "service": "bindshell",
+   "product": "Metasploitable root shell",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 2121,
+   "proto": "tcp",
+   "state": "open",
+   "service": "ftp",
+   "product": "ProFTPD",
+   "version": "1.3.1",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 3306,
+   "proto": "tcp",
+   "state": "open",
+   "service": "mysql",
+   "product": "MySQL",
+   "version": "5.0.51a-3ubuntu5",
+   "extrainfo": "",
+   "tunnel": "",
+   "scripts": {
+    "mysql-info": "\n  Protocol: 10\n  Version: 5.0.51a-3ubuntu5\n  Thread ID: 8\n  Capabilities flags: 43564\n  Some Capabilities: Support41Auth, ConnectWithDatabase, SupportsTransactions, SupportsCompression, SwitchToSSLAfterHandshake, LongColumnFlag, Speaks41ProtocolNew\n  Status: Autocommit\n  Salt: 6pT5KWV(a4}=SlETT*py"
+   }
+  },
+  {
+   "port": 3632,
+   "proto": "tcp",
+   "state": "open",
+   "service": "distccd",
+   "product": "distccd",
+   "version": "v1",
+   "extrainfo": "(GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4)",
+   "tunnel": ""
+  },
+  {
+   "port": 5432,
+   "proto": "tcp",
+   "state": "open",
+   "service": "postgresql",
+   "product": "PostgreSQL DB",
+   "version": "8.3.0 - 8.3.7",
+   "extrainfo": "",
+   "tunnel": "",
+   "scripts": {
+    "ssl-cert": "Subject: commonName=ubuntu804-base.localdomain/organizationName=OCOSA/stateOrProvinceName=There is no such thing outside US/countryName=XX\nNot valid before: 2010-03-17T14:07:45\nNot valid after:  2010-04-16T14:07:45",
+    "ssl-date": "2026-12-13T19:59:13+00:00; -1s from scanner time."
+   }
+  },
+  {
+   "port": 5900,
+   "proto": "tcp",
+   "state": "open",
+   "service": "vnc",
+   "product": "VNC",
+   "version": "",
+   "extrainfo": "protocol 3.3",
+   "tunnel": "",
+   "scripts": {
+    "vnc-info": "\n  Protocol version: 3.3\n  Security types: \n    VNC Authentication (2)"
+   }
+  },
+  {
+   "port": 6000,
+   "proto": "tcp",
+   "state": "open",
+   "service": "X11",
+   "product": "",
+   "version": "",
+   "extrainfo": "access denied",
+   "tunnel": ""
+  },
+  {
+   "port": 6667,
+   "proto": "tcp",
+   "state": "open",
+   "service": "irc",
+   "product": "UnrealIRCd",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": "",
+   "scripts": {
+    "irc-info": "\n  users: 1\n  servers: 1\n  lusers: 1\n  lservers: 0\n  server: irc.Metasploitable.LAN\n  version: Unreal3.2.8.1. irc.Metasploitable.LAN \n  uptime: 0 days, 0:01:42\n  source ident: nmap\n  source host: E89EC601.7E0007B2.E481C832.IP\n  error: Closing Link: dgapvlnol[172.28.0.1] (Quit: dgapvlnol)"
+   }
+  },
+  {
+   "port": 6697,
+   "proto": "tcp",
+   "state": "open",
+   "service": "irc",
+   "product": "UnrealIRCd",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  },
+  {
+   "port": 8009,
+   "proto": "tcp",
+   "state": "open",
+   "service": "ajp13",
+   "product": "Apache Jserv",
+   "version": "",
+   "extrainfo": "Protocol v1.3",
+   "tunnel": "",
+   "scripts": {
+    "ajp-methods": "Failed to get a valid response for the OPTION request"
+   }
+  },
+  {
+   "port": 8180,
+   "proto": "tcp",
+   "state": "open",
+   "service": "http",
+   "product": "Apache Tomcat/Coyote JSP engine",
+   "version": "1.1",
+   "extrainfo": "",
+   "tunnel": "",
+   "scripts": {
+    "http-favicon": "Apache Tomcat",
+    "http-title": "Apache Tomcat/5.5"
+   }
+  },
+  {
+   "port": 8787,
+   "proto": "tcp",
+   "state": "open",
+   "service": "drb",
+   "product": "Ruby DRb RMI",
+   "version": "",
+   "extrainfo": "Ruby 1.8; path /usr/lib/ruby/1.8/drb",
+   "tunnel": ""
+  },
+  {
+   "port": 38657,
+   "proto": "tcp",
+   "state": "open",
+   "service": "",
+   "product": "",
+   "version": "",
+   "extrainfo": "",
+   "tunnel": ""
+  }
+ ],
+ "hostscripts": {
+  "smb-os-discovery": "\n  OS: Unix (Samba 3.0.20-Debian)\n  Computer name: metasploitable\n  NetBIOS computer name: \n  Domain name: \n  FQDN: metasploitable\n  System time: 2026-12-13T14:58:35-05:00\n",
+  "smb2-time": "Protocol negotiation failed (SMB2)",
+  "clock-skew": "mean: 1h14m59s, deviation: 2h30m01s, median: -1s",
+  "smb-security-mode": "\n  account_used: <blank>\n  authentication_level: user\n  challenge_response: supported\n  message_signing: disabled (dangerous, but default)",
+  "nbstat": "NetBIOS name: METASPLOITABLE, NetBIOS user: <unknown>, NetBIOS MAC: <unknown> (unknown)"
+ },
+ "open_ports": 25
+}
