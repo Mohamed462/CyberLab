@@ -71,6 +71,11 @@ KALI_GID = 1000
 
 app = Flask(__name__, static_folder=str(PLAT_DIR / "static"), template_folder=str(PLAT_DIR / "templates"))
 app.json.ensure_ascii = False
+if __package__:
+    from .briefing import api as report_api
+else:
+    from briefing import api as report_api
+app.register_blueprint(report_api)
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
 import logging

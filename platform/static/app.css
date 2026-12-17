@@ -1,7 +1,7 @@
 /* ===== CyberLab Live — Arabic RTL dark UI ===== */
-@font-face{font-family:'Tajawal';src:url('/static/fonts/Tajawal-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Tajawal';src:url('/static/fonts/Tajawal-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Tajawal';src:url('/static/fonts/Tajawal-ExtraBold.ttf') format('truetype');font-weight:800 900;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-ExtraBold.ttf') format('truetype');font-weight:800 900;font-display:swap}
 
 :root{
   --bg:#05070f; --bg2:#070b16; --panel:#0b1222; --panel2:#0f172a;

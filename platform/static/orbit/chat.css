@@ -1,0 +1,49 @@
+#cl-chat{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:18px;z-index:1200;font:15px/1.55 Tajawal,Arial,sans-serif;color:#fff5ef;text-align:start;color-scheme:dark}
+#cl-chat *{box-sizing:border-box;font-family:inherit}
+#cl-chat [hidden]{display:none!important}
+#cl-chat button{cursor:pointer;border:1px solid #574254;color:#ffe9da;background:#291e2d;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:8px 11px;font-size:14px;line-height:1.45}
+#cl-chat button:hover{background:#493043;border-color:#ffb783}
+#cl-chat :focus-visible{outline:2px solid #ffbe93;outline-offset:2px}
+#cl-chat .hot{background:linear-gradient(112deg,#ffe0b7,#ff945e);color:#27121e;font-weight:800;border:none}
+#cl-chat #cl-open{box-shadow:0 7px 32px #080309ba,0 0 24px #ff984033;border-radius:28px;padding:13px 19px;direction:ltr;font-size:16px}
+#cl-chat svg{width:21px;height:21px;flex:none}
+#cl-box{width:min(410px,calc(100vw - 36px));height:min(640px,calc(100dvh - 46px));display:flex;flex-direction:column;border:1px solid #795664;background:linear-gradient(155deg,#291b30,#120f19 39%);border-radius:23px;overflow:hidden;box-shadow:0 18px 80px #030107cc}
+#cl-chat .cl-row{display:flex;align-items:center;gap:7px;padding:12px 14px}
+#cl-chat .cl-brand{flex:1;font-weight:800;font-size:18px;color:#ffc595}
+#cl-chat .cl-tools{padding-top:0;border-bottom:1px solid #ffffff14}
+#cl-chat select{min-width:0;flex:1;background:#19121f;border:1px solid #503951;color:#f4e7ff;padding:8px;border-radius:9px;font-size:14px}
+#cl-chat .cl-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:13px;scrollbar-width:thin}
+#cl-chat .cl-log>*{flex:none}
+#cl-chat .cl-msg{max-width:94%;border-radius:16px;background:#241c2c;padding:11px 14px;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+#cl-chat .cl-user{align-self:flex-end;background:#593341;color:#fff4ed}
+#cl-chat .cl-meta{font-size:12px;color:#debedd;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cl-chat .cl-meta button{font-size:12px;color:#ffbd93;padding:1px 5px;border:none;background:none}
+#cl-chat .cl-ideas{display:flex;flex-wrap:wrap;gap:6px}
+#cl-chat .cl-ideas button{color:#ffcaab;font-size:13px;text-align:start}
+#cl-chat .cl-note{padding:6px 15px;color:#d4bfd7;font-size:12px;line-height:1.4}
+#cl-chat form{border-top:1px solid #ffffff17}
+#cl-chat textarea{flex:1;min-width:0;resize:none;font-size:16px;line-height:1.4;background:#100c16;border:1px solid #59405b;border-radius:13px;color:white;padding:10px;height:65px}
+#cl-chat #cl-send{min-height:44px}
+#cl-chat .cl-wait{color:#ffbe89;animation:cl-glow .75s alternate infinite}
+@keyframes cl-glow{to{opacity:.45;transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#cl-chat .cl-wait{animation:none}}
+@media(max-width:500px){#cl-chat{left:9px;bottom:10px}#cl-box{width:calc(100vw - 18px);height:calc(100dvh - 20px)}#cl-chat .cl-row{padding:9px}#cl-chat button{padding:8px}#cl-chat #cl-open{padding:11px 14px}}
+@media print{#cl-chat{display:none!important}}
+#cl-chat button.hot:hover{background:#ffce9e;color:#1b0a11;box-shadow:0 0 16px #ffae732e}
+#cl-chat button:disabled{opacity:.5;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ #cl-box:not([hidden]){animation:cl-rise .22s ease-out}
+ #cl-chat .cl-msg:last-of-type{animation:cl-rise .18s ease-out}
+}
+@keyframes cl-rise{from{opacity:.45;transform:translateY(7px)}}
+#cl-chat #cl-connect{padding-block:5px;max-height:36%;overflow:auto}
+#cl-chat #cl-connect p{font-size:13px;color:#e4cddd;margin:6px 0}
+#cl-chat #cl-key{width:100%;direction:ltr;padding:9px;background:#140d19;color:#fff;border:1px solid #72566b;border-radius:9px;margin:0 0 7px}
+#cl-chat #cl-toggle{background:none;border:0;color:#ffbb8a;padding:3px}
+#cl-chat #cl-status{display:inline;margin-inline-start:5px}
+#cl-chat #cl-connect{max-height:52%;flex-shrink:0}
+#cl-chat .cl-picker{display:flex;gap:6px;margin:3px 0}
+#cl-chat #cl-model{width:100%;font-family:monospace;font-size:13px;color:#ffe1cf}
+#cl-chat #cl-refresh{font-size:19px;padding:3px 10px}
+#cl-chat #cl-count{color:#efc49c;overflow-wrap:anywhere}
+#cl-chat #cl-note:empty{display:none}

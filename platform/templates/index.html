@@ -6,6 +6,8 @@
 <title>CyberLab Live — منصة العرض الحيّة</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1222'/%3E%3Cpath d='M12 21s7-3.5 7-8.75V5.5L12 2.5 5 5.5v6.75C5 17.5 12 21 12 21z' fill='none' stroke='%2322d3ee' stroke-width='1.8'/%3E%3Cpath d='M9 12l2 2 4-4' fill='none' stroke='%2334d399' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/orbit/orbit.css">
+<link rel="stylesheet" href="/static/orbit/ember.css"><link rel="stylesheet" href="/static/orbit/chat.css">
 </head>
 <body>
 
@@ -51,6 +53,7 @@
     <span class="case-box-en" dir="ltr">Case 1 — Legacy File Server · FTP · SMB/Samba · Telnet</span>
   </div>
 
+  <a href="/static/review.html" target="_blank" rel="noopener" style="color:var(--cyan);padding:8px 16px">✦　ملخص التقرير ↗</a>
   <nav class="nav" id="mainNav">
     <button class="nav-item active" data-tab="overview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-target"/></svg>
@@ -106,7 +109,7 @@
       <span class="eyebrow">CyberLab Live · عرض حيّ</span>
       <h2 id="pageTitle">نظرة عامة</h2>
     </div>
-    <div class="topbar-case" dir="ltr">Case 1 — Legacy File Server · FTP · SMB/Samba · Telnet</div>
+    <div class="topbar-case" dir="ltr">01　 /　 LEGACY FILE SERVER</div>
     <div class="topbar-meta">
       <span class="pill" id="clockPill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-clock"/></svg><span id="clockText">--:--:--</span></span>
       <span class="pill ok" id="topTargetPill"><span class="dot"></span>الهدف متصل</span>
@@ -119,22 +122,18 @@
     <section class="view active" id="view-overview">
       <div class="hero-card">
         <div class="hero-copy">
-          <div class="kicker"><span class="dot"></span> بيئة معملية معزولة · 172.28.0.0/24 · تشغيل حقيقي</div>
-          <h1>منصة العرض الحيّة<br><span class="grad">CyberLab Live</span></h1>
-          <p class="lead">
-            لوحة تحكّم تفاعلية تشغّل الأدوات الأمنية الحقيقية المستخدمة في المشروع —
-            <b>Nmap</b> و<b>Wireshark/tshark</b> و<b>OpenVAS/GVM</b> و<b>Metasploit</b> —
-            أمام المعيد مباشرة: أوامر تُنفَّذ، حزم تُلتقط، فحص يُدار عبر GMP، وجلسة root تُفتح فعليًا.
-          </p>
-          <div class="case-ribbon" dir="ltr">Case 1 — Legacy File Server · FTP · SMB/Samba · Telnet</div>
-          <div class="hero-actions">
+          <div class="kicker">CYBERLAB　 /　 CASE 01</div>
+          <h1>مختبر أمن<br><span class="grad">الشبكات</span></h1>
+          <p class="lead">استعرض مراحل تقييم خادم الملفات، أو افتح التقرير المحفوظ لمراجعة النتائج وتوزيع مستويات الخطورة.</p>
+          <a class="case-ribbon" href="/static/review.html">افتح التقرير التفاعلي ↗</a>
+          <a class="brief-link" href="/static/review.html#brief">✦　تلخيص النتائج</a><div class="hero-actions">
             <button class="btn primary" data-goto="nmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#i-search"/></svg>ابدأ العرض بـ Nmap</button>
             <button class="btn ghost" data-goto="metasploit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bolt"/></svg>السيناريو الكامل Metasploit</button>
             <button class="btn ghost" data-goto="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-file"/></svg>التقارير</button>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="radar">
+          <div class="orbit"><div class="orbit-caption">01    /    ORBIT</div><div class="radar">
             <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-ring r4"></div>
             <div class="radar-cross"></div><div class="radar-sweep"></div>
             <div class="radar-core"><b>172.28.0.10</b><span>Metasploitable 2</span></div>
@@ -143,7 +142,7 @@
             <span class="radar-node n3" style="top:82%;left:63%"><i></i>Telnet 23</span>
             <span class="radar-node n4" style="top:24%;left:6%"><i></i>HTTP 80</span>
           </div>
-          <div class="float-chip fc1"><b>Nmap</b><span id="ovFcNmap">جاهز</span></div>
+          </div><div class="float-chip fc1"><b>Nmap</b><span id="ovFcNmap">جاهز</span></div>
           <div class="float-chip fc2"><b>tshark</b><span id="ovFcCap">جاهز</span></div>
           <div class="float-chip fc3"><b>OpenVAS</b><span id="ovFcGvm">متصل</span></div>
           <div class="float-chip fc4"><b>Metasploit</b><span id="ovFcMsf">—</span></div>
@@ -557,7 +556,7 @@
         <div class="guard-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-file"/></svg><div><b>الحالة</b><span dir="ltr">Case 1 — Legacy File Server</span></div></div>
       </div>
 
-      <div class="reports-grid" id="reportsGrid">
+      <a class="report-link" href="/static/review.html">فتح ملخص النتائج التفاعلي ثلاثي الأبعاد ↗</a><div class="reports-grid" id="reportsGrid">
         <div class="report-card featured">
           <div class="report-top"><div class="stat-ic cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-book"/></svg></div><span class="badge">التسليم الرئيسي</span></div>
           <h3>التقرير النهائي الشامل</h3>
@@ -660,5 +659,6 @@
 
 <div id="toasts"></div>
 <script src="/static/app.js"></script>
+<script src="/static/orbit/three.min.js"></script><script src="/static/orbit/land.js"></script><script src="/static/orbit/gallery.js"></script><script src="/static/orbit/orbit.js"></script><script src="/static/orbit/counts.js"></script><script src="/static/orbit/chat.js"></script>
 </body>
 </html>
